@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing - GLOBAL GO</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+</head>
+
+<body>
+  <header class="header"></header>
+
+  <main class="pricing">
+    <div class="container">
+      <h1 data-i18n="pricing_h1">Plans & Markups</h1>
+      <p class="meta">Choose the plan that fits how you spend. Markups apply per transaction.</p>
+      <div class="plans">
+        <div class="plan">
+          <h2>Free</h2>
+          <div class="price">0% monthly fee</div>
+          <div class="meta">Markup: 1.5% per transaction</div>
+          <ul class="checklist">
+            <li><span class="check">✔</span> Domestic & international usage</li>
+            <li><span class="check">✔</span> Load as you go</li>
+            <li><span class="check">✔</span> Not linked to bank</li>
+            <li><span class="check">✔</span> Basic app insights</li>
+          </ul>
+          <div style="height: 14px"></div>
+          <a href="./signup.html" class="btn-outline">Get Free</a>
+        </div>
+        <div class="plan popular">
+          <div class="ribbon">Popular</div>
+          <h2>Premium</h2>
+          <div class="price">₹199/mo</div>
+          <div class="meta">Markup: 0.5% per transaction</div>
+          <ul class="checklist">
+            <li><span class="check">✔</span> Lower markup</li>
+            <li><span class="check">✔</span> 2 complimentary airport lounge visits/year</li>
+            <li><span class="check">✔</span> Priority support & travel assistance</li>
+            <li><span class="check">✔</span> Smart budgeting tools & category insights</li>
+          </ul>
+          <div style="height: 14px"></div>
+          <a href="./signup.html" class="btn-primary">Choose Premium</a>
+        </div>
+        <div class="plan">
+          <h2>Elite</h2>
+          <div class="price">₹599/mo</div>
+          <div class="meta">Markup: 0.25% per transaction</div>
+          <ul class="checklist">
+            <li><span class="check">✔</span> Lowest markup</li>
+            <li><span class="check">✔</span> 6 complimentary airport lounge visits/year</li>
+            <li><span class="check">✔</span> 24×7 concierge & premium travel insurance</li>
+            <li><span class="check">✔</span> Advanced analytics, savings nudges, and fraud alerts</li>
+          </ul>
+          <div style="height: 14px"></div>
+          <a href="./signup.html" class="btn-outline">Go Elite</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand"><span class="logo"></span><span>GLOBAL GO</span></div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    // Simple plan selector to prefill plan in signup via URL param
+    document.querySelectorAll('.plan a').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        const text = e.currentTarget.textContent.trim();
+        const plan = text.includes('Free') ? 'free' : text.toLowerCase().includes('premium') ? 'premium' : 'elite';
+        e.currentTarget.setAttribute('href', './signup.html?plan=' + plan);
+      });
+    });
+  </script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/page-transitions.js"></script>
+  <script src="./js/rosie-widget.js"></script>
+</body>
+</html>

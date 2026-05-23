@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Transactions - Lightning Network & Atomic Swaps | GLOBAL GO</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .advanced-tx-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #581c87 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .tx-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tx-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-right: 20px;
+            color: #fbbf24;
+        }
+
+        .lightning-section {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #1f2937;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .channel-manager {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .channel-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .atomic-swap-interface {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .swap-form {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .swap-input {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .swap-arrow {
+            font-size: 2rem;
+            color: #3b82f6;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .swap-arrow:hover {
+            transform: rotate(180deg);
+        }
+
+        .currency-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .currency-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .btc-icon { background: #f7931a; }
+        .eth-icon { background: #627eea; }
+        .usdt-icon { background: #26a17b; }
+        .bnb-icon { background: #f3ba2f; }
+
+        .amount-input {
+            border: none;
+            outline: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            width: 100%;
+            background: transparent;
+        }
+
+        .balance-info {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .swap-button {
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .swap-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .transaction-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .flow-step {
+            text-align: center;
+            flex: 1;
+        }
+
+        .flow-step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #3b82f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: #fbbf24;
+            margin: 0 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fbbf24;
+            margin-bottom: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            color: #333;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .swap-form {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .swap-arrow {
+                transform: rotate(90deg);
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tx-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="advanced-tx-container">
+        <!-- Header Section -->
+        <div class="tx-header">
+            <h1><i class="fas fa-bolt"></i> Advanced Transactions</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">Lightning Network • Atomic Swaps • Cross-Chain Bridges • Smart Contracts</p>
+            <div style="margin-top: 20px;">
+                <span style="background: rgba(251, 191, 36, 0.2); padding: 8px 16px; border-radius: 20px; margin: 0 10px;">
+                    <i class="fas fa-bolt" style="color: #fbbf24;"></i> Instant Settlements
+                </span>
+                <span style="background: rgba(59, 130, 246, 0.2); padding: 8px 16px; border-radius: 20px; margin: 0 10px;">
+                    <i class="fas fa-shield-alt" style="color: #3b82f6;"></i> Trustless Swaps
+                </span>
+                <span style="background: rgba(16, 185, 129, 0.2); padding: 8px 16px; border-radius: 20px; margin: 0 10px;">
+                    <i class="fas fa-link" style="color: #10b981;"></i> Cross-Chain
+                </span>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="lightningVolume">$45.2M</div>
+                <div>Lightning Volume</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="atomicSwaps">12,847</div>
+                <div>Atomic Swaps</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avgFee">$0.003</div>
+                <div>Avg Fee</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="successRate">99.8%</div>
+                <div>Success Rate</div>
+            </div>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="feature-grid">
+            <!-- Lightning Network -->
+            <div class="feature-card">
+                <div class="lightning-section">
+                    <div class="feature-header">
+                        <div class="feature-icon">⚡</div>
+                        <div>
+                            <h2>Lightning Network</h2>
+                            <p>Instant Bitcoin micropayments with ultra-low fees</p>
+                        </div>
+                    </div>
+                    
+                    <div class="channel-manager">
+                        <h3>Payment Channels</h3>
+                        <div class="channel-item">
+                            <div>
+                                <strong>Channel #1</strong>
+                                <div style="font-size: 0.9rem; color: #6b7280;">Capacity: 0.5 BTC</div>
+                            </div>
+                            <div style="color: #10b981; font-weight: bold;">Active</div>
+                        </div>
+                        <div class="channel-item">
+                            <div>
+                                <strong>Channel #2</strong>
+                                <div style="font-size: 0.9rem; color: #6b7280;">Capacity: 0.3 BTC</div>
+                            </div>
+                            <div style="color: #10b981; font-weight: bold;">Active</div>
+                        </div>
+                        <div class="channel-item">
+                            <div>
+                                <strong>Channel #3</strong>
+                                <div style="font-size: 0.9rem; color: #6b7280;">Capacity: 0.2 BTC</div>
+                            </div>
+                            <div style="color: #f59e0b; font-weight: bold;">Pending</div>
+                        </div>
+                        
+                        <button class="swap-button" onclick="openLightningChannel()" style="margin-top: 15px;">
+                            <i class="fas fa-plus"></i> Open New Channel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Atomic Swaps -->
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">🔄</div>
+                    <div>
+                        <h2>Atomic Swaps</h2>
+                        <p>Trustless cross-chain cryptocurrency exchanges</p>
+                    </div>
+                </div>
+                
+                <div class="atomic-swap-interface">
+                    <h3>Cross-Chain Swap</h3>
+                    <div class="swap-form">
+                        <div class="swap-input">
+                            <div class="currency-selector">
+                                <div class="currency-icon btc-icon">₿</div>
+                                <select id="fromCurrency" onchange="updateSwapRates()">
+                                    <option value="BTC">Bitcoin</option>
+                                    <option value="ETH">Ethereum</option>
+                                    <option value="USDT">Tether</option>
+                                    <option value="BNB">Binance Coin</option>
+                                </select>
+                            </div>
+                            <input type="number" class="amount-input" id="fromAmount" placeholder="0.00" oninput="calculateSwap()">
+                            <div class="balance-info">Balance: 0.5247 BTC</div>
+                        </div>
+                        
+                        <div class="swap-arrow" onclick="swapCurrencies()">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        
+                        <div class="swap-input">
+                            <div class="currency-selector">
+                                <div class="currency-icon eth-icon">Ξ</div>
+                                <select id="toCurrency" onchange="updateSwapRates()">
+                                    <option value="ETH">Ethereum</option>
+                                    <option value="BTC">Bitcoin</option>
+                                    <option value="USDT">Tether</option>
+                                    <option value="BNB">Binance Coin</option>
+                                </select>
+                            </div>
+                            <input type="number" class="amount-input" id="toAmount" placeholder="0.00" readonly>
+                            <div class="balance-info">Balance: 12.3456 ETH</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 20px 0; padding: 15px; background: rgba(59, 130, 246, 0.1); border-radius: 10px;">
+                        <div style="font-size: 0.9rem; color: #6b7280;">Exchange Rate</div>
+                        <div style="font-weight: bold;" id="exchangeRate">1 BTC = 14.0625 ETH</div>
+                    </div>
+                    
+                    <button class="swap-button" onclick="initiateAtomicSwap()">
+                        <i class="fas fa-sync"></i> Execute Atomic Swap
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction Flow -->
+        <div class="transaction-flow">
+            <div class="flow-step">
+                <div class="flow-step-icon">1</div>
+                <div>Initiate</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">2</div>
+                <div>Lock Funds</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">3</div>
+                <div>Verify</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">4</div>
+                <div>Execute</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">✓</div>
+                <div>Complete</div>
+            </div>
+        </div>
+
+        <!-- Additional Features -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">🌉</div>
+                    <div>
+                        <h2>Cross-Chain Bridges</h2>
+                        <p>Move assets between different blockchains</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin: 20px 0;">
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0;">
+                        <div style="padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                            <div style="font-size: 1.5rem; margin-bottom: 5px;">🔗</div>
+                            <div style="font-size: 0.9rem;">Ethereum</div>
+                        </div>
+                        <div style="padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                            <div style="font-size: 1.5rem; margin-bottom: 5px;">🟡</div>
+                            <div style="font-size: 0.9rem;">BSC</div>
+                        </div>
+                        <div style="padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                            <div style="font-size: 1.5rem; margin-bottom: 5px;">🟣</div>
+                            <div style="font-size: 0.9rem;">Polygon</div>
+                        </div>
+                    </div>
+                    <button class="swap-button" onclick="initiateBridge()">
+                        <i class="fas fa-bridge"></i> Bridge Assets
+                    </button>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">📜</div>
+                    <div>
+                        <h2>Smart Contracts</h2>
+                        <p>Automated transaction execution</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin: 20px 0;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; margin: 15px 0;">
+                        <div style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">Escrow Contract</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Secure multi-party transactions</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; margin: 15px 0;">
+                        <div style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">Time-Locked Payments</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Schedule future transactions</div>
+                    </div>
+                    <button class="swap-button" onclick="deployContract()">
+                        <i class="fas fa-code"></i> Deploy Contract
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <div style="font-size: 3rem; margin-bottom: 20px;" id="progressIcon">⚡</div>
+            <h2 id="progressTitle">Processing Transaction</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressMessage">Initializing atomic swap...</p>
+            <div style="margin-top: 20px; font-size: 0.9rem; color: #6b7280;" id="progressDetails">
+                Step 1 of 5: Creating hash time-locked contract
+            </div>
+        </div>
+    </div>
+
+    <script src="js/advanced-transactions.js"></script>
+</body>
+</html>

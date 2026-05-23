@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script src="./js/config.js"></script>
+<script src="./js/app.js"></script>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>...</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <script src="./js/auth-guard.js"></script> <!-- ADD THIS LINE -->
+  <!-- Other head elements... -->
+</head>
+
+<body>
+  <header class="header"></header>
+
+
+  <main class="container" style="padding: 40px 0;">
+    <div class="reveal">
+      <h1 class="text-gradient" data-i18n="signup_h1">Create your account</h1>
+      <p class="meta">We'll set up your GLOBAL GO card. Required banking details are for verification and loading only.</p>
+    </div>
+    
+    <!-- Progress Steps -->
+    <div class="progress-steps reveal" style="display: flex; justify-content: center; margin-bottom: 30px; gap: 20px; animation-delay: 0.2s;">
+      <div class="step active feature-card" id="stepIndicator1" style="padding: 15px 20px; min-width: 150px;">
+        <div class="step-number" style="background: var(--gg-orange); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: bold;">1</div>
+        <div class="step-label" data-i18n="signup_step1">Basic Information</div>
+      </div>
+      <div class="step feature-card" id="stepIndicator2" style="padding: 15px 20px; min-width: 150px;">
+        <div class="step-number" style="background: #e5e7eb; color: #6b7280; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: bold;">2</div>
+        <div class="step-label" data-i18n="signup_step2">Verification</div>
+      </div>
+      <div class="step feature-card" id="stepIndicator3" style="padding: 15px 20px; min-width: 150px;">
+        <div class="step-number" style="background: #e5e7eb; color: #6b7280; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: bold;">3</div>
+        <div class="step-label" data-i18n="signup_step3">Security Setup</div>
+      </div>
+    </div>
+
+    <div class="form-card glass reveal" style="animation-delay: 0.3s;">
+      <!-- Step 1: Basic Information -->
+      <div id="signupStep1">
+        <form id="signupForm1" novalidate class="stagger-children">
+          <div class="two-col">
+            <div class="form-group">
+              <input id="fullName" name="fullName" class="form-input" placeholder=" " autocomplete="name" required />
+              <label for="fullName" class="form-label">👤 Full name</label>
+            </div>
+            <div class="form-group">
+              <input id="email" name="email" type="email" class="form-input" placeholder=" " autocomplete="email" required />
+              <label for="email" class="form-label">📧 Email</label>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <input id="phone" name="phone" type="tel" class="form-input" placeholder=" " autocomplete="tel" required />
+              <label for="phone" class="form-label">📱 Phone</label>
+            </div>
+            <div class="form-group">
+              <input id="address" name="address" class="form-input" placeholder=" " autocomplete="street-address" required />
+              <label for="address" class="form-label">🏠 Address</label>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <input id="bankName" name="bankName" class="form-input" placeholder=" " required />
+              <label for="bankName" class="form-label">🏦 Bank account name</label>
+              <div class="helper">Account holder name</div>
+            </div>
+            <div class="form-group">
+              <input id="ifsc" name="ifsc" maxlength="11" class="form-input" placeholder="e.g., HDFC0001234" required />
+              <label for="ifsc" class="form-label">🏛️ IFSC</label>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <input id="accountNumber" name="accountNumber" class="form-input" placeholder=" " required />
+              <label for="accountNumber" class="form-label">💳 Account number</label>
+            </div>
+            <div class="form-group">
+              <input id="pan" name="pan" maxlength="10" class="form-input" placeholder="ABCDE1234F" required />
+              <label for="pan" class="form-label">🆔 PAN</label>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <select id="plan" name="plan" class="form-input" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 5%22%3E%3Cpath fill=%22%23666%22 d=%22M2 0L0 2h4zm0 5L0 3h4z%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px;">
+                <option value="free">💫 Free — 2% markup</option>
+                <option value="premium">⭐ Premium — 1.25% markup</option>
+                <option value="elite">👑 Elite — 0.5% markup</option>
+              </select>
+              <label for="plan" class="form-label">📋 Choose plan</label>
+            </div>
+            <div class="form-group">
+              <input id="loadAmount" name="loadAmount" type="number" min="0" step="1" class="form-input" placeholder=" " required />
+              <label for="loadAmount" class="form-label">💰 Initial load amount (₹)</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <input id="password" name="password" type="password" minlength="8" class="form-input" placeholder=" " required />
+            <label for="password" class="form-label">🔒 Create password</label>
+            <div class="helper">At least 8 characters</div>
+          </div>
+
+          <div id="formError1" class="error" role="alert" style="display:none"></div>
+          <div class="cta-row" style="display: flex; gap: 12px; justify-content: center;">
+            <button type="submit" class="btn-primary">🚀 Continue to Verification</button>
+            <a href="./login.html" class="btn-outline">👋 I have an account</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: Verification -->
+      <div id="signupStep2" style="display:none;">
+        <h3 data-i18n="signup_otp">Enter OTP</h3>
+        <p class="meta">We've sent a 6-digit OTP to your phone number. Please enter it below.</p>
+        
+        <div class="field">
+          <label>OTP Verification</label>
+          <div class="pin-inputs" id="otpVerification">
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+          </div>
+          <div class="helper">For demo purposes, use OTP: 123456</div>
+        </div>
+
+        <h3 data-i18n="signup_aadhar">Aadhar Verification</h3>
+        <p class="meta">Please enter your Aadhar number for verification.</p>
+        
+        <div class="field">
+          <label for="aadharNumber">Aadhar Number</label>
+          <input id="aadharNumber" name="aadharNumber" type="text" maxlength="12" placeholder="1234 5678 9012" required />
+          <div class="helper">Enter 12-digit Aadhar number</div>
+        </div>
+
+        <div id="formError2" class="error" role="alert" style="display:none"></div>
+        <div class="cta-row">
+          <button type="button" class="btn-outline" id="backToStep1">Back</button>
+          <button type="button" class="btn-primary" id="verifyAndContinue">Verify & Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Security Setup -->
+      <div id="signupStep3" style="display:none;">
+        <h3 data-i18n="signup_mpin">Create mPIN</h3>
+        <p class="meta">Create a 4-digit mPIN for secure transactions. This will be required for login and balance checks.</p>
+        
+        <div class="field">
+          <label for="mpin">Create mPIN (4 digits)</label>
+          <div class="pin-inputs" id="mpinCreate">
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+          </div>
+          <div class="helper">Used as a second step when logging in.</div>
+        </div>
+
+        <div class="field">
+          <label for="confirmMpin">Confirm mPIN</label>
+          <div class="pin-inputs" id="confirmMpin">
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" />
+          </div>
+          <div class="helper">Re-enter the same 4-digit mPIN</div>
+        </div>
+
+        <div id="formError3" class="error" role="alert" style="display:none"></div>
+        <div class="cta-row">
+          <button type="button" class="btn-outline" id="backToStep2">Back</button>
+          <button type="button" class="btn-primary" id="createAccount">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand"><span class="logo"></span><span>GLOBAL GO</span></div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    // Prefill plan from query param
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const plan = params.get('plan');
+      if (plan) document.getElementById('plan').value = plan;
+    })();
+  </script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/page-transitions.js"></script>
+  <script src="./js/signup.js"></script>
+  <script src="./js/performance.js"></script>
+  <script src="./js/rosie-widget.js"></script>
+  
+  <!-- Gamified Onboarding -->
+  <script src="./js/gamified-onboarding.js"></script>
+  
+  <!-- Add Gamified Onboarding Button -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const createAccountBtn = document.getElementById('createAccount');
+      if (createAccountBtn) {
+        createAccountBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          // Start gamified onboarding instead of regular signup
+          window.location.href = '?onboarding=true';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
+

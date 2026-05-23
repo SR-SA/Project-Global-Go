@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitRewards Ecosystem - GLOBAL GO</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .rewards-dashboard {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .tier-showcase {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tier-showcase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .current-tier {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .tier-badge {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tier-name {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tier-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .benefit-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .reward-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        
+        .reward-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+        
+        .nft-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .nft-card {
+            background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nft-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .staking-section {
+            background: linear-gradient(135deg, #9C27B0 0%, #E91E63 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .staking-pools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .pool-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .pool-apy {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="GLOBAL GO" class="logo">
+                <span class="logo-text">GLOBAL GO</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="regulatory-intelligence.html">Regulatory Intelligence</a></li>
+                <li><a href="travel-score.html">Travel Score</a></li>
+                <li><a href="crypto-vault.html">Crypto Vault</a></li>
+                <li><a href="rewards.html" class="active">BitRewards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="rewards-dashboard">
+        <div class="dashboard-header">
+            <h1>🚀 BitRewards Ecosystem</h1>
+            <p>Dynamic rewards tiers with 1%-8% Bitcoin back, travel milestone NFTs, and community staking</p>
+        </div>
+
+        <div class="tier-showcase">
+            <div class="current-tier">
+                <div class="tier-badge">💎</div>
+                <div class="tier-name">Diamond Explorer</div>
+                <div>Level 4 • 8% Bitcoin Back</div>
+            </div>
+            
+            <div class="tier-benefits">
+                <div class="benefit-card">
+                    <div class="benefit-value">8%</div>
+                    <div>Bitcoin Cashback</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-value">47</div>
+                    <div>Travel NFTs Earned</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-value">₿2.847</div>
+                    <div>Total Rewards</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-value">12.5%</div>
+                    <div>Staking APY</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rewards-grid">
+            <div class="reward-card">
+                <h3><i class="fas fa-trophy" style="color: #ff6b35;"></i> Reward Tiers</h3>
+                <div id="tier-progress">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="reward-card">
+                <h3><i class="fas fa-chart-line" style="color: #ff6b35;"></i> Earnings Overview</h3>
+                <canvas id="earningsChart" width="300" height="200"></canvas>
+            </div>
+
+            <div class="reward-card">
+                <h3><i class="fas fa-coins" style="color: #ff6b35;"></i> Recent Rewards</h3>
+                <div id="recent-rewards">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <div class="reward-card">
+            <h3><i class="fas fa-image" style="color: #ff6b35;"></i> Travel Milestone NFTs</h3>
+            <p>Collectible NFTs for visiting Bitcoin-friendly destinations</p>
+            <div class="nft-gallery" id="nft-gallery">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="staking-section">
+            <h2><i class="fas fa-seedling"></i> Community Staking Pools</h2>
+            <p>Stake your Bitcoin rewards to earn higher rates and unlock exclusive benefits</p>
+            
+            <div class="staking-pools">
+                <div class="pool-card">
+                    <div class="pool-apy">15.2%</div>
+                    <div style="font-weight: bold; margin-bottom: 0.5rem;">Bitcoin Pool</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Minimum: 0.01 BTC</div>
+                    <button onclick="stakeRewards('BTC')" style="margin-top: 1rem; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Stake Now</button>
+                </div>
+                <div class="pool-card">
+                    <div class="pool-apy">22.7%</div>
+                    <div style="font-weight: bold; margin-bottom: 0.5rem;">Travel Fund Pool</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Minimum: $100</div>
+                    <button onclick="stakeRewards('TRAVEL')" style="margin-top: 1rem; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Stake Now</button>
+                </div>
+                <div class="pool-card">
+                    <div class="pool-apy">18.9%</div>
+                    <div style="font-weight: bold; margin-bottom: 0.5rem;">NFT Rewards Pool</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">NFT Holders Only</div>
+                    <button onclick="stakeRewards('NFT')" style="margin-top: 1rem; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Stake Now</button>
+                </div>
+                <div class="pool-card">
+                    <div class="pool-apy">25.4%</div>
+                    <div style="font-weight: bold; margin-bottom: 0.5rem;">Diamond Tier Pool</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Diamond Members Only</div>
+                    <button onclick="stakeRewards('DIAMOND')" style="margin-top: 1rem; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Stake Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth-guard.js"></script>
+    <script src="js/rosie-widget.js"></script>
+    <script src="js/rewards.js"></script>
+</body>
+</html>

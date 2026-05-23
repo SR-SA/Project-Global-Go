@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script src="./js/config.js"></script>
+<script src="./js/app.js"></script>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rosie - AI Financial Assistant @ GLOBAL GO</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/auth-guard.js"></script>
+  <style>
+    .ai-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .chat-container {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #f1f5f9;
+      box-shadow: var(--shadow-md);
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .chat-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gg-orange), #fb923c);
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .message {
+      max-width: 70%;
+      padding: 16px 20px;
+      border-radius: 20px;
+      word-wrap: break-word;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .message.user {
+      background: linear-gradient(135deg, var(--gg-orange), #fb923c);
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+    .message.ai {
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+      color: var(--gg-charcoal);
+      align-self: flex-start;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .message.ai::before {
+      content: "🤖";
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      background: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .chat-input-container {
+      padding: 20px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      gap: 12px;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 16px 20px;
+      border: 2px solid #e5e7eb;
+      border-radius: 24px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+    }
+    
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--gg-orange);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    }
+    .send-btn {
+      padding: 16px 24px;
+      background: linear-gradient(135deg, var(--gg-orange), #fb923c);
+      color: white;
+      border: none;
+      border-radius: 24px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .send-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .send-btn:hover::before {
+      left: 100%;
+    }
+    .send-btn:hover {
+      background: var(--gg-orange-600);
+    }
+    .send-btn:disabled {
+      background: #d1d5db;
+      cursor: not-allowed;
+    }
+    .ai-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .ai-feature {
+      background: white;
+      border: 1px solid #f1f5f9;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .ai-feature h3 {
+      color: var(--gg-orange);
+      margin-bottom: 8px;
+    }
+    .ai-feature p {
+      color: var(--gg-muted);
+      font-size: 14px;
+    }
+    
+    /* Voice Controls */
+    .voice-btn {
+      background: var(--gg-orange);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.2s ease;
+      margin-right: 8px;
+    }
+    
+    .voice-btn:hover {
+      background: var(--gg-orange-600);
+      transform: scale(1.05);
+    }
+    
+    .voice-btn.listening {
+      background: #dc2626;
+      animation: pulse 1.5s infinite;
+    }
+    
+    .voice-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      background: #f0f9ff;
+      border: 1px solid #0ea5e9;
+      border-radius: 12px;
+      margin-top: 8px;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    
+    .stop-voice-btn {
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .stop-voice-btn:hover {
+      background: #b91c1c;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .chat-input-container {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    (function(){
+      var params = new URLSearchParams(location.search);
+      if(params.get('embed') === '1'){
+        document.documentElement.classList.add('rosie-embed');
+        var hide = function(){
+          var header = document.querySelector('header.header');
+          var footer = document.querySelector('footer.footer');
+          var features = document.querySelector('.ai-features');
+          if(header) header.style.display = 'none';
+          if(footer) footer.style.display = 'none';
+          if(features) features.style.display = 'none';
+          var main = document.querySelector('main.container');
+          if(main){ main.style.padding = '0'; }
+          var chat = document.querySelector('.chat-container');
+          if(chat){ chat.style.height = '100vh'; chat.style.borderRadius = '0'; }
+          document.body.style.background = '#fff';
+        };
+        if(document.readyState === 'loading'){
+          document.addEventListener('DOMContentLoaded', hide);
+        } else {
+          hide();
+        }
+      }
+    })();
+  </script>
+  <header class="header"></header>
+
+
+  <main class="container" style="padding: 40px 0;">
+    <h1>Rosie - AI Financial Assistant</h1>
+    <p class="meta">Your personal financial advisor powered by advanced AI. Ask me anything about finance, investments, or your GLOBAL GO card.</p>
+
+    <div class="ai-container">
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="message ai">
+            <strong>Rosie:</strong> Hello! I'm Rosie, your AI financial assistant for GLOBAL GO. I can help you with:
+            <br>• GLOBAL GO card management and features
+            <br>• Personal finance and budgeting advice
+            <br>• Investment strategies and portfolio management
+            <br>• Credit management and debt strategies
+            <br>• Banking and payment systems
+            <br>• Travel finance and international spending
+            <br>• Financial planning and goal setting
+            <br>• Security and fraud prevention
+            <br><br>You can type your question or use the voice button to speak with me. What financial topic would you like to discuss today?
+          </div>
+        </div>
+        <div class="chat-input-container">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Ask Rosie anything about finance, investments, or your GLOBAL GO card...">
+          <button class="voice-btn" id="voiceBtn" title="Voice Input">🎤</button>
+          <button class="send-btn" id="sendBtn">Send</button>
+        </div>
+        <div class="voice-status" id="voiceStatus" style="display:none;">
+          <span id="voiceStatusText">Listening...</span>
+          <button class="stop-voice-btn" id="stopVoiceBtn">Stop</button>
+        </div>
+      </div>
+
+      <div class="ai-features">
+        <div class="ai-feature">
+          <h3>💳 Card Management</h3>
+          <p>Check balance, view transactions, manage card settings, and get spending insights.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>💰 Personal Finance</h3>
+          <p>Get expert advice on budgeting, saving, investing, debt management, and financial planning.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>📊 Investment Guidance</h3>
+          <p>Portfolio management, market analysis, investment strategies, and risk assessment.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>🏦 Banking & Credit</h3>
+          <p>Credit score improvement, banking tips, loan strategies, and financial regulations.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>✈️ Travel Finance</h3>
+          <p>Travel budgeting, currency exchange, international spending, and travel insurance.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>🔒 Security & Fraud</h3>
+          <p>Financial security, fraud prevention, identity protection, and safe banking practices.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand">
+        <picture>
+          <source srcset="./assets/company-logo.png" type="image/png" />
+          <source srcset="./assets/company-logo.jpg" type="image/jpeg" />
+          <img src="./assets/logo.svg" alt="GLOBAL GO" class="brand-logo" height="28" />
+        </picture>
+        <span>GLOBAL GO</span>
+      </div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+    <div class="container row" style="margin-top:10px; gap:16px; flex-wrap:wrap;">
+      <div class="muted" style="flex:1 1 200px;">© 2025 GLOBAL GO. All rights reserved.</div>
+      <nav class="links" style="gap:12px;">
+        <a href="./pricing.html">Pricing & Markups</a>
+        <a href="./kyc.html">KYC Policy</a>
+        <a href="./contact.html">Support</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const chatMessages = document.getElementById('chatMessages');
+      const chatInput = document.getElementById('chatInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const voiceBtn = document.getElementById('voiceBtn');
+      const voiceStatus = document.getElementById('voiceStatus');
+      const voiceStatusText = document.getElementById('voiceStatusText');
+      const stopVoiceBtn = document.getElementById('stopVoiceBtn');
+      
+      // Language preference
+      function getPreferredLangKey(){
+        try {
+          var p = new URLSearchParams(location.search);
+          var q = p.get('lang');
+          if(q) return q;
+          return localStorage.getItem('gg_lang') || 'en';
+        } catch(_) { return 'en'; }
+      }
+      function getLangSpec(langKey){
+        var map = {
+          en: { tag: 'en-US', name: 'English' },
+          hi: { tag: 'hi-IN', name: 'Hindi' },
+          bn: { tag: 'bn-IN', name: 'Bengali' }
+        };
+        return map[langKey] || map.en;
+      }
+      function applyUiI18n(){
+        var key = getPreferredLangKey();
+        var copy = {
+          en: { placeholder: 'Ask Rosie anything about finance, investments, or your GLOBAL GO card...', send: 'Send', listening: 'Listening...', stop: 'Stop' },
+          hi: { placeholder: 'वित्त, निवेश, या आपके GLOBAL GO कार्ड के बारे में Rosie से पूछें...', send: 'भेजें', listening: 'सुन रहा हूं...', stop: 'रोकें' },
+          bn: { placeholder: 'অর্থ, বিনিয়োগ বা আপনার GLOBAL GO কার্ড নিয়ে Rosie-কে জিজ্ঞাসা করুন...', send: 'পাঠান', listening: 'শুনছি...', stop: 'থামান' }
+        };
+        var c = copy[key] || copy.en;
+        if(chatInput) chatInput.placeholder = c.placeholder;
+        if(sendBtn) sendBtn.textContent = c.send;
+        if(voiceStatusText) voiceStatusText.textContent = c.listening;
+        if(stopVoiceBtn) stopVoiceBtn.textContent = c.stop;
+      }
+      applyUiI18n();
+      
+      let recognition = null;
+      let isListening = false;
+      let speechSynthesis = window.speechSynthesis;
+
+      // Initialize speech recognition
+      function initSpeechRecognition() {
+        var langSpec = getLangSpec(getPreferredLangKey());
+        if ('webkitSpeechRecognition' in window) {
+          recognition = new webkitSpeechRecognition();
+        } else if ('SpeechRecognition' in window) {
+          recognition = new SpeechRecognition();
+        } else {
+          console.log('Speech recognition not supported');
+          return false;
+        }
+
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = langSpec.tag;
+
+        recognition.onstart = function() {
+          isListening = true;
+          voiceBtn.classList.add('listening');
+          voiceStatus.style.display = 'flex';
+          voiceStatusText.textContent = 'Listening...';
+        };
+
+        recognition.onresult = function(event) {
+          const transcript = event.results[0][0].transcript;
+          chatInput.value = transcript;
+          sendMessage();
+        };
+
+        recognition.onerror = function(event) {
+          console.log('Speech recognition error:', event.error);
+          stopListening();
+        };
+
+        recognition.onend = function() {
+          stopListening();
+        };
+
+        return true;
+      }
+
+      function startListening() {
+        if (recognition && !isListening) {
+          recognition.start();
+        }
+      }
+
+      function stopListening() {
+        if (recognition && isListening) {
+          recognition.stop();
+          isListening = false;
+          voiceBtn.classList.remove('listening');
+          voiceStatus.style.display = 'none';
+        }
+      }
+
+      function speakText(text) {
+        if (!speechSynthesis || !window.GLOBAL_GO_CONFIG?.ENABLE_VOICE) {
+          return;
+        }
+
+        speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        var langSpec = getLangSpec(getPreferredLangKey());
+        utterance.rate = window.GLOBAL_GO_CONFIG?.VOICE_RATE || 1.05;
+        utterance.pitch = window.GLOBAL_GO_CONFIG?.VOICE_PITCH || 1.1;
+        utterance.lang = langSpec.tag;
+
+        const setAndSpeak = () => {
+          const voices = speechSynthesis.getVoices();
+          let chosenVoice = voices.find(voice => voice.lang.toLowerCase() === langSpec.tag.toLowerCase());
+          if (!chosenVoice) chosenVoice = voices.find(voice => voice.lang.toLowerCase().startsWith(langSpec.tag.split('-')[0].toLowerCase()));
+          if (!chosenVoice) chosenVoice = voices.find(voice => voice.lang.startsWith('en'));
+
+          if (chosenVoice) {
+            utterance.voice = chosenVoice;
+          }
+          
+          speechSynthesis.speak(utterance);
+        };
+
+        if (speechSynthesis.getVoices().length === 0) {
+          speechSynthesis.addEventListener('voiceschanged', setAndSpeak, { once: true });
+        } else {
+          setAndSpeak();
+        }
+      }
+
+      function addMessage(content, isUser = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+        messageDiv.innerHTML = content;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      async function getAIResponse(userMessage) {
+        try {
+          const langKey = getPreferredLangKey();
+          
+          // Use backend AI API
+          const response = await fetch('/ai/assistant', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + (localStorage.getItem('gg_token') || '')
+            },
+            body: JSON.stringify({
+              message: userMessage,
+              language: langKey
+            })
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            return data.response;
+          } else {
+            console.log('Backend AI API error:', response.status);
+            return getFallbackResponse(userMessage);
+          }
+        } catch (error) {
+          console.log('AI API error:', error.message);
+          return getFallbackResponse(userMessage);
+        }
+      }
+
+      function getFallbackResponse(userMessage) {
+        const lowerMessage = userMessage.toLowerCase();
+        
+        if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+          return 'Hello! I\'m Rosie, your AI financial assistant for GLOBAL GO. How can I help you with your financial questions or travel planning today?';
+        }
+        
+        if (lowerMessage.includes('global go') || lowerMessage.includes('card')) {
+          return 'GLOBAL GO is a prepaid travel card that isolates your daily spending from your bank accounts. It offers transparent markups (Free: 1.5%, Premium: 0.5%, Elite: 0.25%) and helps you maintain budget control through preloaded funds.';
+        }
+        
+        if (lowerMessage.includes('travel') || lowerMessage.includes('trip')) {
+          return 'For travel planning, I can help you with destination research, booking flights and hotels, and providing travel recommendations. Use our Travel Tracker to get real-time insights about your destinations.';
+        }
+        
+        if (lowerMessage.includes('investment') || lowerMessage.includes('invest')) {
+          return 'I can provide guidance on various investment options including stocks, mutual funds, ETFs, and cryptocurrencies. However, remember that all investments carry risk, and you should consult with a financial advisor for personalized advice.';
+        }
+        
+        return 'I\'m here to help with your financial questions and travel planning. Feel free to ask about GLOBAL GO services, investment strategies, or travel recommendations!';
+      }
+
+      async function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        addMessage(message, true);
+        chatInput.value = '';
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Thinking...';
+
+        try {
+          const aiResponse = await getAIResponse(message);
+          addMessage('<strong>Rosie:</strong> ' + aiResponse);
+          
+          if (window.GLOBAL_GO_CONFIG?.ENABLE_VOICE) {
+            speakText(aiResponse);
+          }
+        } catch (error) {
+          const errorMsg = 'I apologize, but I\'m having trouble connecting right now. Please try again later or contact support for immediate assistance.';
+          addMessage('<strong>Rosie:</strong> ' + errorMsg);
+          if (window.GLOBAL_GO_CONFIG?.ENABLE_VOICE) {
+            speakText(errorMsg);
+          }
+        }
+
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send';
+      }
+
+      // Event listeners
+      sendBtn.addEventListener('click', sendMessage);
+      chatInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          sendMessage();
+        }
+      });
+
+      voiceBtn.addEventListener('click', startListening);
+      stopVoiceBtn.addEventListener('click', stopListening);
+
+      // Initialize speech recognition
+      initSpeechRecognition();
+
+      // Support prefill from parent (global voice commands)
+      window.addEventListener('message', function(ev){
+        try {
+          if(ev && ev.data && ev.data.type === 'rosie_prefill' && typeof ev.data.text === 'string'){
+            chatInput.value = ev.data.text;
+            sendMessage();
+          }
+        } catch(_){}
+      });
+    });
+  </script>
+</body>
+</html>

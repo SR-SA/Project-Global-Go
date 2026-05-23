@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Travel Score Ecosystem - GLOBAL GO</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        .travel-score-dashboard {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .score-hero {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .score-display {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .score-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .score-metric {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+        
+        .feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: #ff6b35;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .merchant-map {
+            height: 500px;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 2px solid #333;
+        }
+        
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .destination-card {
+            background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .destination-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+        
+        .destination-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .destination-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .destination-score {
+            font-size: 2rem;
+            font-weight: bold;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+        
+        .destination-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        .merchant-list {
+            max-height: 400px;
+            overflow-y: auto;
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        
+        .merchant-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .merchant-item:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .merchant-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .merchant-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+        }
+        
+        .merchant-details h4 {
+            margin: 0;
+            color: #fff;
+        }
+        
+        .merchant-details p {
+            margin: 0.2rem 0 0 0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .merchant-rating {
+            display: flex;
+            align-items: center;
+            color: #ffd700;
+        }
+        
+        .routing-section {
+            background: linear-gradient(135deg, #9C27B0 0%, #E91E63 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .route-planner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .route-input {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .route-input label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .route-input input, .route-input select {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .route-input input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .route-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .route-btn:hover {
+            background: white;
+            color: #9C27B0;
+        }
+        
+        .partnerships-section {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .partnership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .partner-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+        
+        .partner-logo {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .partner-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-discount {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .live-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="GLOBAL GO" class="logo">
+                <span class="logo-text">GLOBAL GO</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="regulatory-intelligence.html">Regulatory Intelligence</a></li>
+                <li><a href="travel-score.html" class="active">Travel Score</a></li>
+                <li><a href="crypto-vault.html">Crypto Vault</a></li>
+                <li><a href="rewards.html">BitRewards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="travel-score-dashboard">
+        <div class="dashboard-header">
+            <h1>🏆 Bitcoin Travel Score Ecosystem</h1>
+            <p>Revolutionary merchant acceptance network with 30,000+ Bitcoin-accepting merchants globally</p>
+        </div>
+
+        <div class="score-hero">
+            <h2>Your Bitcoin Travel Score</h2>
+            <div class="score-display">8.7/10</div>
+            <p>Crypto-Friendly Traveler Status: <strong>Bitcoin Explorer</strong></p>
+            
+            <div class="score-details">
+                <div class="score-metric">
+                    <div class="metric-value">47</div>
+                    <div class="metric-label">Countries Visited</div>
+                </div>
+                <div class="score-metric">
+                    <div class="metric-value">1,247</div>
+                    <div class="metric-label">Bitcoin Transactions</div>
+                </div>
+                <div class="score-metric">
+                    <div class="metric-value">89%</div>
+                    <div class="metric-label">Crypto-Friendly Routes</div>
+                </div>
+                <div class="score-metric">
+                    <div class="metric-value">₿12.5</div>
+                    <div class="metric-label">Total Volume</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-header">
+                    <i class="fas fa-map-marked-alt feature-icon"></i>
+                    <div class="feature-title">Live Merchant Map</div>
+                </div>
+                <p>Real-time database of 30,000+ Bitcoin-accepting merchants worldwide with live availability status.</p>
+                <div style="margin-top: 1rem;">
+                    <span class="live-indicator"></span>
+                    <strong>2,847 merchants online now</strong>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <i class="fas fa-star feature-icon"></i>
+                    <div class="feature-title">Acceptance Ratings</div>
+                </div>
+                <p>Rate destinations by crypto-friendliness on a 1-10 scale based on merchant density, regulations, and user experiences.</p>
+                <div style="margin-top: 1rem;">
+                    <canvas id="acceptanceChart" width="300" height="150"></canvas>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <i class="fas fa-route feature-icon"></i>
+                    <div class="feature-title">Smart Routing</div>
+                </div>
+                <p>AI-powered route suggestions through crypto-friendly locations to maximize Bitcoin usability during travel.</p>
+                <div style="margin-top: 1rem;">
+                    <div style="color: #4CAF50;">✓ Optimized for Bitcoin acceptance</div>
+                    <div style="color: #4CAF50;">✓ Regulatory compliance checked</div>
+                    <div style="color: #4CAF50;">✓ Cost-effective routing</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="merchant-map" id="merchantMap">
+            <!-- Interactive map will be rendered here -->
+        </div>
+
+        <div class="destination-grid">
+            <div class="destination-card">
+                <div class="destination-header">
+                    <div>
+                        <div class="destination-name">🇨🇭 Switzerland</div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Crypto Paradise</div>
+                    </div>
+                    <div class="destination-score">9.8</div>
+                </div>
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1,247</div>
+                        <div class="stat-label">Merchants</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Acceptance</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Legal</div>
+                        <div class="stat-label">Status</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-header">
+                    <div>
+                        <div class="destination-name">🇸🇬 Singapore</div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Fintech Hub</div>
+                    </div>
+                    <div class="destination-score">9.5</div>
+                </div>
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">892</div>
+                        <div class="stat-label">Merchants</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">94%</div>
+                        <div class="stat-label">Acceptance</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Legal</div>
+                        <div class="stat-label">Status</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-header">
+                    <div>
+                        <div class="destination-name">🇵🇹 Portugal</div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Tax Haven</div>
+                    </div>
+                    <div class="destination-score">9.2</div>
+                </div>
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">634</div>
+                        <div class="stat-label">Merchants</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">87%</div>
+                        <div class="stat-label">Acceptance</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">0% Tax</div>
+                        <div class="stat-label">Status</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-header">
+                    <div>
+                        <div class="destination-name">🇯🇵 Japan</div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Tech Pioneer</div>
+                    </div>
+                    <div class="destination-score">8.9</div>
+                </div>
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1,156</div>
+                        <div class="stat-label">Merchants</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">91%</div>
+                        <div class="stat-label">Acceptance</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Legal</div>
+                        <div class="stat-label">Status</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="routing-section">
+            <h2><i class="fas fa-route"></i> Smart Route Planner</h2>
+            <p>Plan your journey through crypto-friendly destinations with optimal Bitcoin acceptance rates</p>
+            
+            <div class="route-planner">
+                <div class="route-input">
+                    <label>From</label>
+                    <input type="text" id="route-from" placeholder="Enter departure city">
+                </div>
+                <div class="route-input">
+                    <label>To</label>
+                    <input type="text" id="route-to" placeholder="Enter destination city">
+                </div>
+                <div class="route-input">
+                    <label>Travel Style</label>
+                    <select id="travel-style">
+                        <option value="crypto-focused">Crypto-Focused</option>
+                        <option value="balanced">Balanced</option>
+                        <option value="budget">Budget-Friendly</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+                <div class="route-input">
+                    <label>Budget (BTC)</label>
+                    <input type="number" id="budget" placeholder="0.5" step="0.01">
+                </div>
+                <div class="route-input">
+                    <button class="route-btn" onclick="planRoute()">Plan Route</button>
+                </div>
+            </div>
+            
+            <div id="route-results" style="margin-top: 2rem; display: none;">
+                <!-- Route results will appear here -->
+            </div>
+        </div>
+
+        <div class="partnerships-section">
+            <h2><i class="fas fa-handshake"></i> Exclusive Merchant Partnerships</h2>
+            <p>Special deals with Bitcoin-accepting hotels, restaurants, and attractions worldwide</p>
+            
+            <div class="partnership-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">🏨</div>
+                    <div class="partner-name">Crypto Hotels</div>
+                    <div class="partner-discount">15% BTC Discount</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🍽️</div>
+                    <div class="partner-name">Bitcoin Restaurants</div>
+                    <div class="partner-discount">10% BTC Cashback</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🎢</div>
+                    <div class="partner-name">Crypto Attractions</div>
+                    <div class="partner-discount">20% BTC Savings</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🚗</div>
+                    <div class="partner-name">Bitcoin Car Rental</div>
+                    <div class="partner-discount">12% BTC Discount</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">✈️</div>
+                    <div class="partner-name">Crypto Airlines</div>
+                    <div class="partner-discount">8% BTC Rewards</div>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">🛍️</div>
+                    <div class="partner-name">Bitcoin Shopping</div>
+                    <div class="partner-discount">5% BTC Back</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-header">
+                <i class="fas fa-store feature-icon"></i>
+                <div class="feature-title">Top Bitcoin Merchants</div>
+            </div>
+            <div class="merchant-list" id="merchant-list">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth-guard.js"></script>
+    <script src="js/rosie-widget.js"></script>
+    <script src="js/travel-score.js"></script>
+  <script src="./js/rosie-advanced-ai.js"></script>
+  <script src="./js/rosie-enhanced-widget.js"></script>
+</body>
+</html>

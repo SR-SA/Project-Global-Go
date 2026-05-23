@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosie AI - Advanced Features Demo | GLOBAL GO</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .demo-title {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .demo-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+            border-color: #ff6b35;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .feature-description {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .demo-btn {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .demo-controls {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .status-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.inactive {
+            background: #666;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .demo-title {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .control-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title">🤖 Rosie AI Advanced Features</h1>
+            <p class="demo-subtitle">
+                Experience the next generation of AI-powered financial assistance with proactive intelligence, 
+                voice biometrics, cultural awareness, and market arbitrage capabilities.
+            </p>
+        </div>
+
+        <div class="demo-controls">
+            <h3>🎮 Demo Controls</h3>
+            <div class="control-group">
+                <button class="demo-btn" onclick="openAISettings()">⚙️ AI Settings</button>
+                <button class="demo-btn" onclick="testAllFeatures()">🧪 Test All Features</button>
+                <button class="demo-btn" onclick="showNotificationDemo()">🔔 Notification Demo</button>
+                <button class="demo-btn" onclick="voiceDemo()">🎤 Voice Demo</button>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">Pre-Travel Guardian Protocol</h3>
+                <p class="feature-description">
+                    Proactively monitors your travel plans, provides financial briefings, calculates budgets in BTC and fiat, 
+                    and pre-fills regulatory forms automatically.
+                </p>
+                <button class="demo-btn" onclick="demoTravelGuardian()">Demo Travel Protection</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3 class="feature-title">Global Arbitrage Engine</h3>
+                <p class="feature-description">
+                    Scans global currency markets for arbitrage opportunities, monitors exchange rates, 
+                    and provides real-time alerts for potential savings.
+                </p>
+                <button class="demo-btn" onclick="demoArbitrageEngine()">Demo Market Scanner</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎤</div>
+                <h3 class="feature-title">Voice-as-Signature Authentication</h3>
+                <p class="feature-description">
+                    Revolutionary biometric voice authentication for secure transactions, emergency transfers, 
+                    and complex financial operations using your unique voiceprint.
+                </p>
+                <button class="demo-btn" onclick="demoVoiceAuth()">Demo Voice Security</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎭</div>
+                <h3 class="feature-title">Cultural Finance Advisor</h3>
+                <p class="feature-description">
+                    Understands regional financial customs, calculates auspicious gift amounts, 
+                    offers digital Shagun wallets, and provides culturally tailored advice.
+                </p>
+                <button class="demo-btn" onclick="demoCulturalAdvisor()">Demo Cultural Intelligence</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3 class="feature-title">AI Orchestration Framework</h3>
+                <p class="feature-description">
+                    Advanced AI system that breaks down complex financial tasks, integrates regulatory knowledge, 
+                    and provides personalized automation with voice synthesis.
+                </p>
+                <button class="demo-btn" onclick="demoAIOrchestration()">Demo AI Intelligence</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3 class="feature-title">Enhanced Notifications</h3>
+                <p class="feature-description">
+                    Beautiful proactive notifications with voice announcements, priority levels, 
+                    error handling, and comprehensive user controls.
+                </p>
+                <button class="demo-btn" onclick="demoNotifications()">Demo Notifications</button>
+            </div>
+        </div>
+
+        <div class="status-panel">
+            <h3>🚀 System Status</h3>
+            <div class="status-item">
+                <span>Rosie Advanced AI</span>
+                <div class="status-indicator" id="ai-status"></div>
+            </div>
+            <div class="status-item">
+                <span>Voice Recognition</span>
+                <div class="status-indicator" id="voice-status"></div>
+            </div>
+            <div class="status-item">
+                <span>Proactive Monitoring</span>
+                <div class="status-indicator" id="monitoring-status"></div>
+            </div>
+            <div class="status-item">
+                <span>Error Handling</span>
+                <div class="status-indicator" id="error-status"></div>
+            </div>
+            <div class="status-item">
+                <span>Settings Panel</span>
+                <div class="status-indicator" id="settings-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/rosie-advanced-ai.js"></script>
+    <script src="./js/rosie-enhanced-ui.js"></script>
+    <script src="./js/rosie-ai-settings.js"></script>
+    <script src="./js/rosie-enhanced-widget.js"></script>
+
+    <script>
+        // Demo functions
+        function openAISettings() {
+            if (window.rosieAISettings) {
+                window.rosieAISettings.showSettings();
+            } else {
+                alert('AI Settings not loaded yet. Please wait a moment and try again.');
+            }
+        }
+
+        function testAllFeatures() {
+            if (window.rosieAISettings) {
+                window.rosieAISettings.testAIFeatures();
+            } else {
+                alert('AI features not loaded yet. Please wait a moment and try again.');
+            }
+        }
+
+        function showNotificationDemo() {
+            if (window.rosieEnhancedUI) {
+                window.rosieEnhancedUI.showProactiveNotification(
+                    'system',
+                    '🎉 Demo Notification',
+                    'This is a sample proactive notification with enhanced UI and voice capabilities!',
+                    [
+                        { label: '✅ Accept', type: 'btn-primary-notif', callback: 'alert("Notification accepted!")' },
+                        { label: '❌ Dismiss', type: 'btn-secondary-notif', callback: 'alert("Notification dismissed!")' }
+                    ],
+                    { voice: true }
+                );
+            }
+        }
+
+        function voiceDemo() {
+            if (window.rosieEnhancedUI) {
+                window.rosieEnhancedUI.announceVoice(
+                    'Hello! I am Rosie, your advanced AI financial assistant. I can help you with travel planning, market analysis, and secure transactions using voice authentication.'
+                );
+            }
+        }
+
+        function demoTravelGuardian() {
+            if (window.rosieAdvancedAI && window.rosieEnhancedUI) {
+                window.rosieEnhancedUI.showProactiveNotification(
+                    'travel',
+                    '✈️ Travel Guardian Active',
+                    'Detected upcoming flight to Tokyo. Budget calculated: ¥45,000 ($300) + 0.0067 BTC. Regulatory forms pre-filled.',
+                    [
+                        { label: '📋 View Details', type: 'btn-primary-notif', callback: 'alert("Travel briefing opened!")' },
+                        { label: '💰 Adjust Budget', type: 'btn-secondary-notif', callback: 'alert("Budget adjustment panel opened!")' }
+                    ]
+                );
+            }
+        }
+
+        function demoArbitrageEngine() {
+            if (window.rosieEnhancedUI) {
+                window.rosieEnhancedUI.showProactiveNotification(
+                    'arbitrage',
+                    '💰 Arbitrage Opportunity',
+                    'USD/EUR rate favorable on Binance vs Coinbase. Potential profit: $127 (0.3%). Act within 5 minutes.',
+                    [
+                        { label: '⚡ Execute Trade', type: 'btn-primary-notif', callback: 'alert("Trade execution initiated!")' },
+                        { label: '📊 View Analysis', type: 'btn-secondary-notif', callback: 'alert("Market analysis opened!")' }
+                    ]
+                );
+            }
+        }
+
+        function demoVoiceAuth() {
+            if (window.rosieEnhancedUI) {
+                window.rosieEnhancedUI.announceVoice('Please say your passphrase for voice authentication.');
+                setTimeout(() => {
+                    window.rosieEnhancedUI.showProactiveNotification(
+                        'security',
+                        '🔒 Voice Authentication',
+                        'Voice pattern recognized. Identity verified with 97.3% confidence. Transaction authorized.',
+                        [
+                            { label: '✅ Proceed', type: 'btn-primary-notif', callback: 'alert("Transaction completed securely!")' }
+                        ]
+                    );
+                }, 2000);
+            }
+        }
+
+        function demoCulturalAdvisor() {
+            if (window.rosieEnhancedUI) {
+                window.rosieEnhancedUI.showProactiveNotification(
+                    'cultural',
+                    '🎭 Cultural Finance Insight',
+                    'For Diwali gifts in India, consider amounts ending in 1 (₹501, ₹1001) for good fortune. Digital Shagun wallet created.',
+                    [
+                        { label: '🎁 Send Gift', type: 'btn-primary-notif', callback: 'alert("Cultural gift sent!")' },
+                        { label: '📚 Learn More', type: 'btn-secondary-notif', callback: 'alert("Cultural guide opened!")' }
+                    ]
+                );
+            }
+        }
+
+        function demoAIOrchestration() {
+            if (window.rosieEnhancedUI) {
+                window.rosieEnhancedUI.showProactiveNotification(
+                    'system',
+                    '🧠 AI Orchestration',
+                    'Complex task decomposed: 1) Verify compliance 2) Calculate fees 3) Execute transfer 4) Update records. All steps automated.',
+                    [
+                        { label: '👁️ Monitor Progress', type: 'btn-primary-notif', callback: 'alert("Task monitoring activated!")' }
+                    ]
+                );
+            }
+        }
+
+        function demoNotifications() {
+            const types = ['travel', 'arbitrage', 'cultural', 'security', 'voice'];
+            const messages = [
+                'Flight delay detected - adjusting connection recommendations',
+                'New arbitrage opportunity in Asian markets',
+                'Auspicious time for investments according to lunar calendar',
+                'Unusual login attempt blocked - security enhanced',
+                'Voice command recognized - executing portfolio rebalance'
+            ];
+
+            types.forEach((type, index) => {
+                setTimeout(() => {
+                    if (window.rosieEnhancedUI) {
+                        window.rosieEnhancedUI.showProactiveNotification(
+                            type,
+                            `${type.charAt(0).toUpperCase() + type.slice(1)} Demo`,
+                            messages[index],
+                            [],
+                            { dismissDelay: 5000 }
+                        );
+                    }
+                }, index * 1000);
+            });
+        }
+
+        // Status monitoring
+        function updateStatus() {
+            const indicators = {
+                'ai-status': window.rosieAdvancedAI ? 'active' : 'inactive',
+                'voice-status': window.speechSynthesis ? 'active' : 'inactive',
+                'monitoring-status': window.rosieEnhancedUI ? 'active' : 'inactive',
+                'error-status': window.rosieEnhancedUI ? 'active' : 'inactive',
+                'settings-status': window.rosieAISettings ? 'active' : 'inactive'
+            };
+
+            Object.entries(indicators).forEach(([id, status]) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.className = `status-indicator ${status}`;
+                }
+            });
+        }
+
+        // Initialize demo
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus();
+            setInterval(updateStatus, 2000);
+
+            // Welcome message
+            setTimeout(() => {
+                if (window.rosieEnhancedUI) {
+                    window.rosieEnhancedUI.showProactiveNotification(
+                        'system',
+                        '🚀 Welcome to Rosie AI Demo',
+                        'All advanced AI features are loaded and ready! Click the demo buttons to explore each capability.',
+                        [
+                            { label: '⚙️ Open Settings', type: 'btn-primary-notif', callback: 'openAISettings()' }
+                        ],
+                        { dismissDelay: 8000 }
+                    );
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

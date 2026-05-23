@@ -1,0 +1,119 @@
+{
+  "name": "GLOBAL GO - Smart Travel Card",
+  "short_name": "GlobalGO",
+  "description": "The world's most advanced travel and crypto card with AI-powered features",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a237e",
+  "theme_color": "#ff7f50",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["finance", "travel", "productivity"],
+  "screenshots": [
+    {
+      "src": "/assets/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard view of GLOBAL GO"
+    },
+    {
+      "src": "/assets/screenshot-narrow.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile view of GLOBAL GO"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/assets/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/assets/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your financial dashboard",
+      "url": "/dashboard.html",
+      "icons": [{ "src": "/assets/shortcut-dashboard.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Send Money",
+      "short_name": "Send",
+      "description": "Send money instantly",
+      "url": "/payment-bridge.html",
+      "icons": [{ "src": "/assets/shortcut-send.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Travel Tracker",
+      "short_name": "Travel",
+      "description": "Track your travels",
+      "url": "/travel-tracker.html",
+      "icons": [{ "src": "/assets/shortcut-travel.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Crypto Vault",
+      "short_name": "Crypto",
+      "description": "Manage your crypto assets",
+      "url": "/crypto-vault.html",
+      "icons": [{ "src": "/assets/shortcut-crypto.png", "sizes": "96x96" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "handle_links": "preferred",
+  "capture_links": "existing-client-navigate"
+}

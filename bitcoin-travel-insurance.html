@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Travel Insurance - Crypto-Native Protection | GLOBAL GO</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .insurance-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e40af 0%, #3730a3 50%, #581c87 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .insurance-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .insurance-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .insurance-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .plan-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: #fbbf24;
+        }
+
+        .plan-card.featured {
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .plan-card.featured::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #fbbf24;
+            color: #1e40af;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transform: rotate(45deg) translate(25%, -50%);
+            transform-origin: center;
+        }
+
+        .plan-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .plan-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #fbbf24;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fbbf24;
+            margin-bottom: 5px;
+        }
+
+        .plan-period {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        .plan-button {
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            color: #1e40af;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .plan-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3);
+        }
+
+        .coverage-details {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .coverage-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .coverage-item:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .coverage-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #fbbf24;
+        }
+
+        .coverage-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .coverage-amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #10b981;
+            margin-bottom: 5px;
+        }
+
+        .claim-process {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .process-step {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            margin: 10px;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .step-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .step-arrow {
+            font-size: 1.5rem;
+            color: #fbbf24;
+            margin: 0 10px;
+        }
+
+        .smart-contract-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .contract-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .contract-feature {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .contract-feature i {
+            color: #10b981;
+            margin-right: 10px;
+        }
+
+        .testimonials {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #fbbf24;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .author-location {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .stats-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            color: white;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .insurance-plans {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+            
+            .step-arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+            
+            .insurance-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="insurance-container">
+        <!-- Header Section -->
+        <div class="insurance-header">
+            <h1><i class="fas fa-shield-alt"></i> Bitcoin Travel Insurance</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">Crypto-Native Protection • Smart Contract Claims • Global Coverage • Instant Payouts</p>
+            <div style="margin-top: 20px;">
+                <span style="background: rgba(16, 185, 129, 0.2); padding: 8px 16px; border-radius: 20px; margin: 0 10px;">
+                    <i class="fas fa-check-circle" style="color: #10b981;"></i> 180+ Countries
+                </span>
+                <span style="background: rgba(251, 191, 36, 0.2); padding: 8px 16px; border-radius: 20px; margin: 0 10px;">
+                    <i class="fas fa-bolt" style="color: #fbbf24;"></i> Instant Claims
+                </span>
+                <span style="background: rgba(59, 130, 246, 0.2); padding: 8px 16px; border-radius: 20px; margin: 0 10px;">
+                    <i class="fab fa-bitcoin" style="color: #3b82f6;"></i> Pay in Crypto
+                </span>
+            </div>
+        </div>
+
+        <!-- Insurance Plans -->
+        <div class="insurance-plans">
+            <!-- Basic Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-icon">🛡️</div>
+                    <div class="plan-name">Essential Traveler</div>
+                    <div class="plan-price">0.001 BTC</div>
+                    <div class="plan-period">per week</div>
+                </div>
+                <ul class="plan-features">
+                    <li>Medical Emergency Coverage up to $50,000</li>
+                    <li>Trip Cancellation up to $5,000</li>
+                    <li>Lost Luggage up to $1,000</li>
+                    <li>Flight Delay Compensation</li>
+                    <li>24/7 Emergency Assistance</li>
+                    <li>Crypto Wallet Protection</li>
+                </ul>
+                <button class="plan-button" onclick="selectPlan('essential')">
+                    Choose Essential
+                </button>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="plan-card featured">
+                <div class="plan-header">
+                    <div class="plan-icon">🏆</div>
+                    <div class="plan-name">Premium Explorer</div>
+                    <div class="plan-price">0.003 BTC</div>
+                    <div class="plan-period">per week</div>
+                </div>
+                <ul class="plan-features">
+                    <li>Medical Emergency Coverage up to $200,000</li>
+                    <li>Trip Cancellation up to $25,000</li>
+                    <li>Lost Luggage up to $5,000</li>
+                    <li>Adventure Sports Coverage</li>
+                    <li>Crypto Exchange Protection</li>
+                    <li>Identity Theft Protection</li>
+                    <li>Concierge Services</li>
+                    <li>Priority Claims Processing</li>
+                </ul>
+                <button class="plan-button" onclick="selectPlan('premium')">
+                    Choose Premium
+                </button>
+            </div>
+
+            <!-- Elite Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-icon">💎</div>
+                    <div class="plan-name">Elite Nomad</div>
+                    <div class="plan-price">0.007 BTC</div>
+                    <div class="plan-period">per week</div>
+                </div>
+                <ul class="plan-features">
+                    <li>Medical Emergency Coverage up to $1,000,000</li>
+                    <li>Trip Cancellation up to $100,000</li>
+                    <li>Lost Luggage up to $25,000</li>
+                    <li>Business Equipment Coverage</li>
+                    <li>Kidnap & Ransom Protection</li>
+                    <li>Private Medical Evacuation</li>
+                    <li>Legal Assistance Worldwide</li>
+                    <li>Crypto Portfolio Insurance</li>
+                    <li>Personal Butler Service</li>
+                </ul>
+                <button class="plan-button" onclick="selectPlan('elite')">
+                    Choose Elite
+                </button>
+            </div>
+        </div>
+
+        <!-- Coverage Details -->
+        <div class="coverage-details">
+            <h2><i class="fas fa-umbrella"></i> Comprehensive Coverage</h2>
+            <p style="opacity: 0.9; margin-bottom: 25px;">Our Bitcoin travel insurance covers all aspects of your crypto-enabled journey with smart contract automation.</p>
+            
+            <div class="coverage-grid">
+                <div class="coverage-item">
+                    <div class="coverage-icon">🏥</div>
+                    <div class="coverage-title">Medical Emergency</div>
+                    <div class="coverage-amount">Up to $1M</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Worldwide medical coverage including COVID-19</div>
+                </div>
+                
+                <div class="coverage-item">
+                    <div class="coverage-icon">✈️</div>
+                    <div class="coverage-title">Trip Cancellation</div>
+                    <div class="coverage-amount">Up to $100K</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Non-refundable trip costs protection</div>
+                </div>
+                
+                <div class="coverage-item">
+                    <div class="coverage-icon">🧳</div>
+                    <div class="coverage-title">Luggage Protection</div>
+                    <div class="coverage-amount">Up to $25K</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Lost, stolen, or damaged belongings</div>
+                </div>
+                
+                <div class="coverage-item">
+                    <div class="coverage-icon">⏰</div>
+                    <div class="coverage-title">Flight Delays</div>
+                    <div class="coverage-amount">Up to $2K</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Compensation for extended delays</div>
+                </div>
+                
+                <div class="coverage-item">
+                    <div class="coverage-icon">₿</div>
+                    <div class="coverage-title">Crypto Protection</div>
+                    <div class="coverage-amount">Up to $50K</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Wallet theft and exchange hacks</div>
+                </div>
+                
+                <div class="coverage-item">
+                    <div class="coverage-icon">🚁</div>
+                    <div class="coverage-title">Emergency Evacuation</div>
+                    <div class="coverage-amount">Up to $500K</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Medical and security evacuations</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Contract Claims -->
+        <div class="claim-process">
+            <h2><i class="fas fa-code"></i> Smart Contract Claims Process</h2>
+            <p style="opacity: 0.9; margin-bottom: 25px;">Revolutionary blockchain-based claims processing with automatic payouts and zero paperwork.</p>
+            
+            <div class="smart-contract-info">
+                <h3>🔗 Blockchain-Powered Benefits</h3>
+                <div class="contract-features">
+                    <div class="contract-feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Instant claim verification</span>
+                    </div>
+                    <div class="contract-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Immutable claim records</span>
+                    </div>
+                    <div class="contract-feature">
+                        <i class="fas fa-robot"></i>
+                        <span>AI-powered assessment</span>
+                    </div>
+                    <div class="contract-feature">
+                        <i class="fas fa-coins"></i>
+                        <span>Crypto payouts</span>
+                    </div>
+                    <div class="contract-feature">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 processing</span>
+                    </div>
+                    <div class="contract-feature">
+                        <i class="fas fa-globe"></i>
+                        <span>Global accessibility</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">1</div>
+                    <div class="step-title">Submit Claim</div>
+                    <div class="step-description">Upload documents via mobile app</div>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="process-step">
+                    <div class="step-icon">2</div>
+                    <div class="step-title">AI Verification</div>
+                    <div class="step-description">Smart contract validates claim</div>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="process-step">
+                    <div class="step-icon">3</div>
+                    <div class="step-title">Instant Approval</div>
+                    <div class="step-description">Automated decision in minutes</div>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="process-step">
+                    <div class="step-icon">4</div>
+                    <div class="step-title">Crypto Payout</div>
+                    <div class="step-description">Funds sent to your wallet</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-section">
+            <h2><i class="fas fa-chart-line"></i> Platform Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">25,847</div>
+                    <div>Active Policies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$12.5M</div>
+                    <div>Claims Paid</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">98.7%</div>
+                    <div>Claim Approval Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">3.2 min</div>
+                    <div>Avg Claim Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">180+</div>
+                    <div>Countries Covered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">24/7</div>
+                    <div>Support Available</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials">
+            <h2><i class="fas fa-quote-left"></i> Traveler Testimonials</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "Had a medical emergency in Thailand and my claim was processed in under 5 minutes! The smart contract automatically verified my hospital bills and sent Bitcoin directly to my wallet. Incredible technology!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CT</div>
+                        <div class="author-info">
+                            <div class="author-name">CryptoTraveler_2024</div>
+                            <div class="author-location">Bangkok, Thailand</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "My flight was cancelled due to weather and I received compensation instantly. No forms, no waiting weeks for approval. The blockchain doesn't lie - it just pays out automatically!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DN</div>
+                        <div class="author-info">
+                            <div class="author-name">DigitalNomad</div>
+                            <div class="author-location">London, UK</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "Lost my luggage with expensive camera equipment. Submitted photos and receipts through the app, and got paid in ETH within 10 minutes. This is the future of insurance!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">BN</div>
+                        <div class="author-info">
+                            <div class="author-name">BitcoinNomad</div>
+                            <div class="author-location">Tokyo, Japan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plan Selection Modal -->
+    <div id="planModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Select Insurance Plan</h2>
+            <div id="modalContent">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bitcoin-travel-insurance.js"></script>
+</body>
+</html>

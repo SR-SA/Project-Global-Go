@@ -1,0 +1,27 @@
+{
+  "name": "global-go-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node start-server.js",
+    "start:full": "node start-server.js",
+    "chain:install": "cd chain && npm i",
+    "chain:compile": "cd chain && npx hardhat compile",
+    "chain:deploy": "cd chain && npx hardhat run scripts/deploy.js --network localhost"
+  },
+  "dependencies": {
+    "bcrypt": "5.1.1",
+    "cors": "2.8.5",
+    "dotenv": "16.4.5",
+    "ethers": "6.13.2",
+    "express": "^4.21.2",
+    "helmet": "7.1.0",
+    "jsonwebtoken": "9.0.2",
+    "node-fetch": "^3.3.2",
+    "sqlite": "^5.1.1",
+    "sqlite3": "5.1.7",
+    "uuid": "9.0.1"
+  }
+}

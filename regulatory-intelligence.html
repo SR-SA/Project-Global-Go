@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Regulatory Intelligence Dashboard - GLOBAL GO</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .regulatory-dashboard {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .regulatory-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        
+        .regulatory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #ff6b35;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .country-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .country-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .country-flag {
+            width: 24px;
+            height: 16px;
+            margin-right: 0.8rem;
+            border-radius: 2px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 1rem;
+        }
+        
+        .status-legal { background-color: #4CAF50; }
+        .status-restricted { background-color: #FFC107; }
+        .status-banned { background-color: #F44336; }
+        
+        .tax-calculator {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .calculate-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .calculate-btn:hover {
+            background: white;
+            color: #ff6b35;
+        }
+        
+        .compliance-alerts {
+            background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+        }
+        
+        .alert-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        
+        .alert-icon {
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+        
+        .regulatory-map {
+            height: 400px;
+            background: #1a1a1a;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            margin: 2rem 0;
+        }
+        
+        .live-updates {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+        
+        .update-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        
+        .update-time {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-right: 1rem;
+            min-width: 60px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #9C27B0 0%, #E91E63 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="GLOBAL GO" class="logo">
+                <span class="logo-text">GLOBAL GO</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="regulatory-intelligence.html" class="active">Regulatory Intelligence</a></li>
+                <li><a href="travel-score.html">Travel Score</a></li>
+                <li><a href="crypto-vault.html">Crypto Vault</a></li>
+                <li><a href="rewards.html">BitRewards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="regulatory-dashboard">
+        <div class="dashboard-header">
+            <h1>🌍 Global Regulatory Intelligence Dashboard</h1>
+            <p>Real-time crypto regulations, compliance alerts, and tax calculations for global travelers</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">195</div>
+                <div class="stat-label">Countries Monitored</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">47</div>
+                <div class="stat-label">Bitcoin-Legal Countries</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">23</div>
+                <div class="stat-label">Restricted Jurisdictions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Recent Updates</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="regulatory-card">
+                <div class="card-header">
+                    <i class="fas fa-globe card-icon"></i>
+                    <div class="card-title">Country Legal Status</div>
+                </div>
+                <div id="country-status-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="regulatory-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line card-icon"></i>
+                    <div class="card-title">Regulatory Trends</div>
+                </div>
+                <canvas id="regulatoryTrendsChart" width="400" height="200"></canvas>
+            </div>
+
+            <div class="regulatory-card">
+                <div class="card-header">
+                    <i class="fas fa-shield-alt card-icon"></i>
+                    <div class="card-title">Compliance Score</div>
+                </div>
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem; color: #4CAF50; font-weight: bold;">94%</div>
+                    <div style="color: #ccc;">Your Global Compliance Rating</div>
+                    <div style="margin-top: 1rem; font-size: 0.9rem; color: #999;">
+                        Based on your travel history and transaction patterns
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tax-calculator">
+            <h2><i class="fas fa-calculator"></i> Crypto Tax Calculator</h2>
+            <p>Calculate your crypto tax obligations based on residence and travel destinations</p>
+            <div class="calculator-form">
+                <div class="form-group">
+                    <label>Residence Country</label>
+                    <select id="residence-country">
+                        <option value="US">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="DE">Germany</option>
+                        <option value="JP">Japan</option>
+                        <option value="SG">Singapore</option>
+                        <option value="AU">Australia</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Travel Destination</label>
+                    <select id="destination-country">
+                        <option value="ES">Spain</option>
+                        <option value="TH">Thailand</option>
+                        <option value="PT">Portugal</option>
+                        <option value="CH">Switzerland</option>
+                        <option value="AE">UAE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Transaction Amount (BTC)</label>
+                    <input type="number" id="transaction-amount" placeholder="0.5" step="0.001">
+                </div>
+                <div class="form-group">
+                    <label>Holding Period (days)</label>
+                    <input type="number" id="holding-period" placeholder="365">
+                </div>
+                <div class="form-group">
+                    <button class="calculate-btn" onclick="calculateTax()">Calculate Tax</button>
+                </div>
+            </div>
+            <div id="tax-results" style="margin-top: 1rem; display: none;">
+                <!-- Tax calculation results will appear here -->
+            </div>
+        </div>
+
+        <div class="compliance-alerts">
+            <h2><i class="fas fa-exclamation-triangle"></i> Compliance Alerts</h2>
+            <div class="alert-item">
+                <i class="fas fa-info-circle alert-icon"></i>
+                <div>
+                    <strong>New Regulation:</strong> European Union implements MiCA regulations affecting crypto transactions above €1,000
+                </div>
+            </div>
+            <div class="alert-item">
+                <i class="fas fa-warning alert-icon"></i>
+                <div>
+                    <strong>Travel Advisory:</strong> India requires additional KYC for foreign crypto transactions
+                </div>
+            </div>
+            <div class="alert-item">
+                <i class="fas fa-check-circle alert-icon"></i>
+                <div>
+                    <strong>Good News:</strong> Switzerland reduces crypto tax rates for long-term holders
+                </div>
+            </div>
+        </div>
+
+        <div class="live-updates">
+            <h2><i class="fas fa-rss"></i> Live Regulatory Updates</h2>
+            <div class="update-item">
+                <div class="update-time">2h ago</div>
+                <div>
+                    <strong>United States:</strong> SEC clarifies Bitcoin ETF regulations, positive for institutional adoption
+                </div>
+            </div>
+            <div class="update-item">
+                <div class="update-time">4h ago</div>
+                <div>
+                    <strong>European Union:</strong> MiCA implementation timeline extended by 6 months
+                </div>
+            </div>
+            <div class="update-item">
+                <div class="update-time">6h ago</div>
+                <div>
+                    <strong>Singapore:</strong> New digital payment token framework comes into effect
+                </div>
+            </div>
+            <div class="update-item">
+                <div class="update-time">8h ago</div>
+                <div>
+                    <strong>Japan:</strong> Crypto tax reporting requirements simplified for retail investors
+                </div>
+            </div>
+        </div>
+
+        <div class="regulatory-map">
+            <div>
+                <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <div>Interactive Regulatory Map</div>
+                <div style="font-size: 0.9rem; margin-top: 0.5rem;">Click on countries to view detailed regulations</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth-guard.js"></script>
+    <script src="js/rosie-widget.js"></script>
+    <script src="js/regulatory-intelligence.js"></script>
+  <script src="./js/rosie-advanced-ai.js"></script>
+  <script src="./js/rosie-enhanced-widget.js"></script>
+</body>
+</html>

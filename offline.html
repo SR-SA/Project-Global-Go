@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline - GLOBAL GO</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .offline-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #1a237e 0%, #0d1b69 50%, #ff7f50 100%);
+      color: white;
+    }
+    
+    .offline-icon {
+      font-size: 4rem;
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+    
+    .offline-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    
+    .offline-message {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      max-width: 500px;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+    
+    .offline-features {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem 0;
+      backdrop-filter: blur(10px);
+      max-width: 600px;
+    }
+    
+    .offline-features h3 {
+      margin-bottom: 1rem;
+      color: #ffd700;
+    }
+    
+    .offline-features ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .offline-features li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .offline-features li:last-child {
+      border-bottom: none;
+    }
+    
+    .retry-button {
+      background: linear-gradient(45deg, #ff7f50, #ffd700);
+      color: #1a237e;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+    
+    .retry-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 127, 80, 0.4);
+    }
+    
+    .connection-status {
+      margin-top: 2rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .status-online {
+      background: rgba(76, 175, 80, 0.2);
+      border: 1px solid #4caf50;
+    }
+    
+    .status-offline {
+      background: rgba(244, 67, 54, 0.2);
+      border: 1px solid #f44336;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-container">
+    <div class="offline-icon pulse">📡</div>
+    
+    <h1 class="offline-title">You're Offline</h1>
+    
+    <p class="offline-message">
+      Don't worry! GLOBAL GO works offline too. Many features are still available 
+      while you're disconnected from the internet.
+    </p>
+    
+    <div class="offline-features">
+      <h3>✨ Available Offline Features</h3>
+      <ul>
+        <li>📊 View cached dashboard data</li>
+        <li>💳 Browse transaction history</li>
+        <li>🎯 Access saved travel plans</li>
+        <li>📚 Read educational content</li>
+        <li>⚙️ Manage account settings</li>
+        <li>🤖 Chat with Rosie (limited)</li>
+      </ul>
+    </div>
+    
+    <div class="connection-status" id="connectionStatus">
+      <div id="statusIndicator">
+        <span id="statusIcon">🔴</span>
+        <span id="statusText">Checking connection...</span>
+      </div>
+    </div>
+    
+    <button class="retry-button" onclick="retryConnection()">
+      🔄 Retry Connection
+    </button>
+    
+    <div style="margin-top: 2rem;">
+      <a href="/" style="color: #ffd700; text-decoration: none;">
+        🏠 Go to Homepage
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Check connection status
+    function updateConnectionStatus() {
+      const statusIndicator = document.getElementById('statusIndicator');
+      const statusIcon = document.getElementById('statusIcon');
+      const statusText = document.getElementById('statusText');
+      const connectionStatus = document.getElementById('connectionStatus');
+      
+      if (navigator.onLine) {
+        statusIcon.textContent = '🟢';
+        statusText.textContent = 'Connection restored!';
+        connectionStatus.className = 'connection-status status-online';
+        
+        // Auto-redirect after 2 seconds
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 2000);
+      } else {
+        statusIcon.textContent = '🔴';
+        statusText.textContent = 'No internet connection';
+        connectionStatus.className = 'connection-status status-offline';
+      }
+    }
+    
+    // Retry connection
+    function retryConnection() {
+      updateConnectionStatus();
+      
+      if (navigator.onLine) {
+        // Try to fetch a small resource to verify connection
+        fetch('/', { method: 'HEAD', cache: 'no-cache' })
+          .then(() => {
+            window.location.href = '/';
+          })
+          .catch(() => {
+            alert('Connection test failed. Please check your internet connection.');
+          });
+      } else {
+        alert('No internet connection detected. Please check your network settings.');
+      }
+    }
+    
+    // Listen for online/offline events
+    window.addEventListener('online', updateConnectionStatus);
+    window.addEventListener('offline', updateConnectionStatus);
+    
+    // Initial status check
+    updateConnectionStatus();
+    
+    // Periodic connection check
+    setInterval(updateConnectionStatus, 5000);
+    
+    // Service Worker registration check
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then(registration => {
+        console.log('Service Worker is ready');
+      });
+    }
+    
+    // Add some interactivity for offline features
+    document.addEventListener('DOMContentLoaded', () => {
+      // Simulate offline feature access
+      const offlineFeatures = document.querySelectorAll('.offline-features li');
+      offlineFeatures.forEach((feature, index) => {
+        feature.addEventListener('click', () => {
+          feature.style.background = 'rgba(255, 215, 0, 0.2)';
+          feature.style.transform = 'scale(1.02)';
+          
+          setTimeout(() => {
+            feature.style.background = '';
+            feature.style.transform = '';
+          }, 200);
+          
+          // Show feature-specific offline message
+          const featureText = feature.textContent;
+          console.log(`Accessing offline feature: ${featureText}`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

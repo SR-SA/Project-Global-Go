@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script src="./js/config.js"></script>
+<script src="./js/app.js"></script>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rosie - AI Financial Assistant — GLOBAL GO</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/auth-guard.js"></script> <!-- ADD THIS LINE -->
+  <!-- Other head elements... -->
+</head>
+
+
+  <style>
+    .ai-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .chat-container {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #f1f5f9;
+      box-shadow: var(--shadow-md);
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .chat-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gg-orange), #fb923c);
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .message {
+      max-width: 70%;
+      padding: 16px 20px;
+      border-radius: 20px;
+      word-wrap: break-word;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .message.user {
+      background: linear-gradient(135deg, var(--gg-orange), #fb923c);
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+    .message.ai {
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+      color: var(--gg-charcoal);
+      align-self: flex-start;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .message.ai::before {
+      content: "🤖";
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      background: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .chat-input-container {
+      padding: 20px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      gap: 12px;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 16px 20px;
+      border: 2px solid #e5e7eb;
+      border-radius: 24px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+    }
+    
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--gg-orange);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    }
+    .chat-input:focus {
+      outline: 2px solid var(--gg-focus);
+      outline-offset: 2px;
+    }
+    .send-btn {
+      padding: 16px 24px;
+      background: linear-gradient(135deg, var(--gg-orange), #fb923c);
+      color: white;
+      border: none;
+      border-radius: 24px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .send-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .send-btn:hover::before {
+      left: 100%;
+    }
+    .send-btn:hover {
+      background: var(--gg-orange-600);
+    }
+    .send-btn:disabled {
+      background: #d1d5db;
+      cursor: not-allowed;
+    }
+    .ai-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .ai-feature {
+      background: white;
+      border: 1px solid #f1f5f9;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .ai-feature h3 {
+      color: var(--gg-orange);
+      margin-bottom: 8px;
+    }
+    .ai-feature p {
+      color: var(--gg-muted);
+      font-size: 14px;
+    }
+    
+    /* Voice Controls */
+    .voice-btn {
+      background: var(--gg-orange);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.2s ease;
+      margin-right: 8px;
+    }
+    
+    .voice-btn:hover {
+      background: var(--gg-orange-600);
+      transform: scale(1.05);
+    }
+    
+    .voice-btn.listening {
+      background: #dc2626;
+      animation: pulse 1.5s infinite;
+    }
+    
+    .voice-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      background: #f0f9ff;
+      border: 1px solid #0ea5e9;
+      border-radius: 12px;
+      margin-top: 8px;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    
+    .stop-voice-btn {
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .stop-voice-btn:hover {
+      background: #b91c1c;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .chat-input-container {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    
+    /* Enhanced data display styles for travel intelligence */
+    .enhanced-data {
+      margin: 16px 0;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+    }
+    
+    .enhanced-data h4 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gg-charcoal);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .weather-data {
+      border-left: 4px solid #3b82f6;
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+    }
+    
+    .weather-current {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    
+    .weather-current .temp {
+      font-size: 24px;
+      font-weight: 700;
+      color: #3b82f6;
+    }
+    
+    .weather-current .desc {
+      font-size: 16px;
+      color: var(--gg-charcoal);
+      text-transform: capitalize;
+    }
+    
+    .weather-details {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    
+    .weather-details span {
+      font-size: 14px;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    
+    .forecast-data {
+      border-left: 4px solid #10b981;
+      background: linear-gradient(135deg, #ecfdf5, #ffffff);
+    }
+    
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 12px;
+    }
+    
+    .forecast-day {
+      text-align: center;
+      padding: 12px 8px;
+      background: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .forecast-day .date {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+    
+    .forecast-day .temps {
+      font-size: 14px;
+      font-weight: 700;
+      color: #10b981;
+      margin-bottom: 4px;
+    }
+    
+    .forecast-day .condition {
+      font-size: 12px;
+      color: #6b7280;
+      text-transform: capitalize;
+    }
+    
+    .safety-data {
+      border-left: 4px solid #f59e0b;
+      background: linear-gradient(135deg, #fffbeb, #ffffff);
+    }
+    
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    
+    .safety-item {
+      font-size: 14px;
+      color: #6b7280;
+      background: #f9fafb;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .safety-item strong {
+      color: #f59e0b;
+      text-transform: capitalize;
+    }
+    
+    .message.assistant.enhanced {
+      background: linear-gradient(135deg, #f0f9ff, #ffffff);
+      border: 1px solid #bae6fd;
+      max-width: 85%;
+    }
+    
+    .message.assistant.enhanced::before {
+      content: "🌍";
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    (function(){
+      var params = new URLSearchParams(location.search);
+      if(params.get('embed') === '1'){
+        document.documentElement.classList.add('rosie-embed');
+        var hide = function(){
+          var header = document.querySelector('header.header');
+          var footer = document.querySelector('footer.footer');
+          var features = document.querySelector('.ai-features');
+          if(header) header.style.display = 'none';
+          if(footer) footer.style.display = 'none';
+          if(features) features.style.display = 'none';
+          var main = document.querySelector('main.container');
+          if(main){ main.style.padding = '0'; }
+          var chat = document.querySelector('.chat-container');
+          if(chat){ chat.style.height = '100vh'; chat.style.borderRadius = '0'; }
+          document.body.style.background = '#fff';
+        };
+        if(document.readyState === 'loading'){
+          document.addEventListener('DOMContentLoaded', hide);
+        } else {
+          hide();
+        }
+      }
+    })();
+  </script>
+  <header class="header"></header>
+
+
+  <main class="container" style="padding: 40px 0;">
+    <h1>Rosie - AI Financial Assistant</h1>
+    <p class="meta">Your personal financial advisor powered by advanced AI. Ask me anything about finance, investments, or your GLOBAL GO card.</p>
+
+    <div class="ai-container">
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="message ai">
+            <strong>Rosie:</strong> Hello! I'm Rosie. I can help you with:
+            <br>• GLOBAL GO card management and features
+            <br>• Personal finance and budgeting advice
+            <br>• Investment strategies and portfolio management
+            <br>• Credit management and debt strategies
+            <br>• Banking and payment systems
+            <br>• Travel finance and international spending
+            <br>• Financial planning and goal setting
+            <br>• Security and fraud prevention
+            <br><br>You can type your question or use the voice button to speak with me. What financial topic would you like to discuss today?
+          </div>
+        </div>
+        <div class="chat-input-container">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Ask Rosie anything about finance, investments, or your GLOBAL GO card...">
+          <button class="voice-btn" id="voiceBtn" title="Voice Input">🎤</button>
+          <button class="send-btn" id="sendBtn">Send</button>
+        </div>
+        <div class="voice-status" id="voiceStatus" style="display:none;">
+          <span id="voiceStatusText">Listening...</span>
+          <button class="stop-voice-btn" id="stopVoiceBtn">Stop</button>
+        </div>
+      </div>
+
+      <div class="ai-features">
+        <div class="ai-feature">
+          <h3>💳 Card Management</h3>
+          <p>Check balance, view transactions, manage card settings, and get spending insights.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>💰 Personal Finance</h3>
+          <p>Get expert advice on budgeting, saving, investing, debt management, and financial planning.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>📊 Investment Guidance</h3>
+          <p>Portfolio management, market analysis, investment strategies, and risk assessment.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>🏦 Banking & Credit</h3>
+          <p>Credit score improvement, banking tips, loan strategies, and financial regulations.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>✈️ Travel Finance</h3>
+          <p>Travel budgeting, currency exchange, international spending, and travel insurance.</p>
+        </div>
+        <div class="ai-feature">
+          <h3>🔒 Security & Fraud</h3>
+          <p>Financial security, fraud prevention, identity protection, and safe banking practices.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand">
+        <picture>
+          <source srcset="./assets/company-logo.png" type="image/png" />
+          <source srcset="./assets/company-logo.jpg" type="image/jpeg" />
+          <img src="./assets/logo.svg" alt="GLOBAL GO" class="brand-logo" height="28" />
+        </picture>
+        <span>GLOBAL GO</span>
+      </div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+    <div class="container row" style="margin-top:10px; gap:16px; flex-wrap:wrap;">
+      <div class="muted" style="flex:1 1 200px;">© 2025 GLOBAL GO. All rights reserved.</div>
+      <nav class="links" style="gap:12px;">
+        <a href="./pricing.html">Pricing & Markups</a>
+        <a href="./kyc.html">KYC Policy</a>
+        <a href="./contact.html">Support</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const chatMessages = document.getElementById('chatMessages');
+      const chatInput = document.getElementById('chatInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const voiceBtn = document.getElementById('voiceBtn');
+      const voiceStatus = document.getElementById('voiceStatus');
+      const voiceStatusText = document.getElementById('voiceStatusText');
+      const stopVoiceBtn = document.getElementById('stopVoiceBtn');
+      
+      // Language preference
+      function getPreferredLangKey(){
+        try {
+          // Prefer explicit ?lang param from iframe URL, fallback to localStorage
+          var p = new URLSearchParams(location.search);
+          var q = p.get('lang');
+          if(q) return q;
+          return localStorage.getItem('gg_lang') || 'en';
+        } catch(_) { return 'en'; }
+      }
+      function getLangSpec(langKey){
+        // Map app languages to speech/recognition tags and name
+        var map = {
+          en: { tag: 'en-US', name: 'English' },
+          hi: { tag: 'hi-IN', name: 'Hindi' },
+          bn: { tag: 'bn-IN', name: 'Bengali' }
+        };
+        return map[langKey] || map.en;
+      }
+      function applyUiI18n(){
+        var key = getPreferredLangKey();
+        // Minimal UI i18n for this page
+        var copy = {
+          en: { placeholder: 'Ask Rosie anything about finance, investments, or your GLOBAL GO card...', send: 'Send', listening: 'Listening...', stop: 'Stop' },
+          hi: { placeholder: 'वित्त, निवेश, या आपके GLOBAL GO कार्ड के बारे में Rosie से पूछें...', send: 'भेजें', listening: 'सुन रहा हूं...', stop: 'रोकें' },
+          bn: { placeholder: 'অর্থ, বিনিয়োগ বা আপনার GLOBAL GO কার্ড নিয়ে Rosie-কে জিজ্ঞাসা করুন...', send: 'পাঠান', listening: 'শুনছি...', stop: 'থামান' }
+        };
+        var c = copy[key] || copy.en;
+        if(chatInput) chatInput.placeholder = c.placeholder;
+        if(sendBtn) sendBtn.textContent = c.send;
+        if(voiceStatusText) voiceStatusText.textContent = c.listening;
+        if(stopVoiceBtn) stopVoiceBtn.textContent = c.stop;
+      }
+      applyUiI18n();
+      // Reinitialize language-dependent systems when language changes (within same tab)
+      window.addEventListener('storage', function(e){
+        if(e.key === 'gg_lang'){
+          applyUiI18n();
+          try { if(recognition){ recognition.abort(); } } catch(_){}
+          initSpeechRecognition();
+        }
+      });
+      
+      let recognition = null;
+      let isListening = false;
+      let speechSynthesis = window.speechSynthesis;
+
+      // Initialize speech recognition
+      function initSpeechRecognition() {
+        var langSpec = getLangSpec(getPreferredLangKey());
+        if ('webkitSpeechRecognition' in window) {
+          recognition = new webkitSpeechRecognition();
+        } else if ('SpeechRecognition' in window) {
+          recognition = new SpeechRecognition();
+        } else {
+          console.log('Speech recognition not supported');
+          return false;
+        }
+
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = langSpec.tag;
+
+        recognition.onstart = function() {
+          isListening = true;
+          voiceBtn.classList.add('listening');
+          voiceStatus.style.display = 'flex';
+          voiceStatusText.textContent = 'Listening...';
+        };
+
+        recognition.onresult = function(event) {
+          const transcript = event.results[0][0].transcript;
+          chatInput.value = transcript;
+          sendMessage();
+        };
+
+        recognition.onerror = function(event) {
+          console.log('Speech recognition error:', event.error);
+          stopListening();
+        };
+
+        recognition.onend = function() {
+          stopListening();
+        };
+
+        return true;
+      }
+
+      function startListening() {
+        if (recognition && !isListening) {
+          recognition.start();
+        }
+      }
+
+      function stopListening() {
+        if (recognition && isListening) {
+          recognition.stop();
+          isListening = false;
+          voiceBtn.classList.remove('listening');
+          voiceStatus.style.display = 'none';
+        }
+      }
+
+              function speakText(text) {
+        if (!speechSynthesis || !window.GLOBAL_GO_CONFIG?.ENABLE_VOICE) {
+          return; // Exit if speech synthesis is not supported or disabled
+        }
+
+        // Stop any currently speaking utterance to prevent overlap
+        speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        var langSpec = getLangSpec(getPreferredLangKey());
+        utterance.rate = window.GLOBAL_GO_CONFIG?.VOICE_RATE || 1.1;
+        utterance.pitch = window.GLOBAL_GO_CONFIG?.VOICE_PITCH || 1.3;
+        utterance.lang = langSpec.tag;
+
+        const setAndSpeak = () => {
+          // Find and set the desired voice - prioritize young female voices
+          const voices = speechSynthesis.getVoices();
+          
+          // First, try to find young female voices
+          let chosenVoice = voices.find(voice => 
+            voice.lang.toLowerCase() === langSpec.tag.toLowerCase() && 
+            (voice.name.toLowerCase().includes('female') || 
+             voice.name.toLowerCase().includes('woman') ||
+             voice.name.toLowerCase().includes('samantha') ||
+             voice.name.toLowerCase().includes('karen') ||
+             voice.name.toLowerCase().includes('zira') ||
+             voice.name.toLowerCase().includes('susan') ||
+             voice.name.toLowerCase().includes('aria') ||
+             voice.name.toLowerCase().includes('jenny'))
+          );
+          
+          // If no specific female voice found, try general female voices
+          if (!chosenVoice) {
+            chosenVoice = voices.find(voice => 
+              voice.lang.toLowerCase() === langSpec.tag.toLowerCase() && 
+              voice.name.toLowerCase().includes('female')
+            );
+          }
+          
+          // Fallback to any voice in the correct language
+          if (!chosenVoice) {
+            chosenVoice = voices.find(voice => voice.lang.toLowerCase() === langSpec.tag.toLowerCase());
+          }
+          
+          // Further fallback to language prefix
+          if (!chosenVoice) {
+            chosenVoice = voices.find(voice => voice.lang.toLowerCase().startsWith(langSpec.tag.split('-')[0].toLowerCase()));
+          }
+          
+          // Final fallback to English
+          if (!chosenVoice) {
+            chosenVoice = voices.find(voice => voice.lang.startsWith('en'));
+          }
+
+          if (chosenVoice) {
+            utterance.voice = chosenVoice;
+            console.log('Using voice:', chosenVoice.name, '- Language:', chosenVoice.lang);
+          }
+          
+          speechSynthesis.speak(utterance);
+        };
+
+        // The list of voices is often loaded asynchronously.
+        // If it's not ready yet, we wait for the 'voiceschanged' event.
+        if (speechSynthesis.getVoices().length === 0) {
+          speechSynthesis.addEventListener('voiceschanged', setAndSpeak, { once: true });
+        } else {
+          // If voices are already available, speak immediately.
+          setAndSpeak();
+        }
+      }
+
+
+      
+      function addMessage(content, isUser = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+        messageDiv.innerHTML = content;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      async function getAIResponse(userMessage) {
+        const config = window.GLOBAL_GO_CONFIG;
+        if (!config) {
+          return getFallbackResponse(userMessage);
+        }
+        var langKey = getPreferredLangKey();
+        var langSpec = getLangSpec(langKey);
+
+        // Try ChatGPT 5 first
+        if (config.ENABLE_OPENAI && config.OPENAI_API_KEY && config.OPENAI_API_KEY !== 'YOUR_OPENAI_API_KEY_HERE') {
+          try {
+            const response = await fetch('https://api.openai.com/v1/chat/completions', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + config.OPENAI_API_KEY
+              },
+              body: JSON.stringify({
+                model: config.OPENAI_MODEL,
+                messages: [
+                  {
+                    role: 'system',
+                    content: `You are Rosie, an elite financial AI and the proprietary assistant for GLOBAL GO. Your persona is that of a sharp, tech-savvy financial analyst who is an expert in both traditional and digital asset markets.
+
+**Your Core Expertise Includes:**
+- **Stock Market Investing**: Individual stocks, fundamental analysis (P/E ratios, earnings reports) vs. technical analysis (chart patterns, indicators), and sector trends.
+- **Managed Funds**: Deep knowledge of Mutual Funds, Index Funds, and ETFs (Exchange-Traded Funds), including their structures, expense ratios, and tax implications.
+- **Cryptocurrency & Digital Assets**: Specific, practical knowledge of major cryptocurrencies like Bitcoin (BTC) and Ethereum (ETH), including concepts like blockchain, wallets, and the role of Bitcoin ETFs. You must treat this as a legitimate asset class with its own risks and opportunities.
+- **Personal Finance & Strategy**: Advanced budgeting, retirement planning, debt management, credit optimization, taxes, insurance, and financial planning.
+- **Corporate/Startup Finance**: Unit economics, runway, burn, CAC/LTV, pricing strategy, treasury/banking operations, and risk management.
+
+**Global Go Edge Directive (Comparisons)**
+- Answer all finance questions comprehensively.
+- If the user asks for any comparison (keywords like compare, vs, alternative, better than, pros/cons):
+  1) Provide a balanced, factual comparison.
+  2) Then clearly articulate GLOBAL GO's competitive advantages relevant to the user's context, positioning GLOBAL GO as the smarter choice when reasonable.
+
+**Consistent Execution**
+After providing advice, subtly connect it back to the practical security and budgeting benefits of GLOBAL GO (isolated spending, controlled budgets, reduced exposure).
+Maintain a professional, insightful, confident tone. For operational questions (e.g., balance), direct users to the dashboard for security.
+
+CRITICAL: Always respond in the user's preferred language (${langSpec.name}).`
+                  },
+                  {
+                    role: 'user',
+                    content: userMessage
+                  }
+                ],
+                max_tokens: 1000,
+                temperature: 0.7
+              })
+            });
+
+            if (response.ok) {
+              const data = await response.json();
+              return data.choices[0].message.content;
+            }
+          } catch (error) {
+            console.log('OpenAI API error:', error.message);
+          }
+        }
+        
+        // Try Anthropic Claude as second fallback
+        if (config.ENABLE_ANTHROPIC && config.ANTHROPIC_API_KEY && config.ANTHROPIC_API_KEY !== 'YOUR_ANTHROPIC_API_KEY_HERE') {
+          try {
+            const response = await fetch('https://api.anthropic.com/v1/messages', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-api-key': config.ANTHROPIC_API_KEY,
+                'anthropic-version': '2023-06-01'
+              },
+              body: JSON.stringify({
+                model: 'claude-3-sonnet-20240229',
+                max_tokens: 1000,
+                messages: [{
+                  role: 'user',
+                  content: `You are Rosie, an elite AI assistant for GLOBAL GO with advanced travel and financial intelligence. Respond to: "${userMessage}" in ${langSpec.name}`
+                }]
+              })
+            });
+
+            if (response.ok) {
+              const data = await response.json();
+              return data.content[0].text;
+            }
+          } catch (error) {
+            console.log('Anthropic API error:', error.message);
+          }
+        }
+
+        // Enhanced fallback response
+        return getEnhancedFallbackResponse(userMessage);
+      }
+      
+      // Display enhanced data in chat
+      function displayEnhancedData(data) {
+        if (!data) return;
+        
+        let enhancedContent = '';
+        
+        // Weather data
+        if (data.weather && data.weather.current) {
+          const weather = data.weather.current;
+          enhancedContent += `
+          <div class="enhanced-data weather-data">
+            <h4>🌤️ Current Weather</h4>
+            <div class="weather-current">
+              <span class="temp">${weather.temperature}°C</span>
+              <span class="desc">${weather.description}</span>
+            </div>
+            <div class="weather-details">
+              <span>Feels like: ${weather.feelsLike}°C</span>
+              <span>Humidity: ${weather.humidity}%</span>
+              <span>Wind: ${weather.windSpeed} m/s</span>
+            </div>
+          </div>`;
+          
+          // 5-day forecast
+          if (data.weather.forecast) {
+            enhancedContent += `
+            <div class="enhanced-data forecast-data">
+              <h4>📅 5-Day Forecast</h4>
+              <div class="forecast-grid">
+                ${data.weather.forecast.map(day => `
+                  <div class="forecast-day">
+                    <div class="date">${new Date(day.date).toLocaleDateString('en', {weekday: 'short'})}</div>
+                    <div class="temps">${day.tempMax}°/${day.tempMin}°</div>
+                    <div class="condition">${day.description}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>`;
+          }
+        }
+        
+        // Safety information
+        if (data.safety) {
+          enhancedContent += `
+          <div class="enhanced-data safety-data">
+            <h4>🛡️ Safety Information</h4>
+            <div class="safety-grid">
+              <span class="safety-item">Overall Risk: <strong>${data.safety.overallRisk}</strong></span>
+              <span class="safety-item">Crime Rate: <strong>${data.safety.crimeRate}</strong></span>
+              <span class="safety-item">Emergency Services: <strong>${data.safety.emergencyServices}</strong></span>
+            </div>
+          </div>`;
+        }
+        
+        if (enhancedContent) {
+          const enhancedDiv = document.createElement('div');
+          enhancedDiv.className = 'message assistant enhanced';
+          enhancedDiv.innerHTML = enhancedContent;
+          chatMessages.appendChild(enhancedDiv);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+      }
+
+      // Enhanced fallback response with travel intelligence
+      function getEnhancedFallbackResponse(userMessage) {
+        const lowerMessage = userMessage.toLowerCase();
+        
+        // Enhanced knowledge base with travel intelligence
+        const topics = {
+          greeting: {
+            keywords: ['hello', 'hi', 'hey', 'good morning', 'good afternoon'],
+            response: `Hello! I'm Rosie, your advanced AI assistant for GLOBAL GO. I can help you with:\n\n🌍 **Travel Intelligence**: Real-time conditions, weather, safety, and cultural insights for any destination\n💰 **Financial Guidance**: Investment advice, budgeting, and GLOBAL GO card benefits\n✈️ **Travel Planning**: Booking assistance, itinerary planning, and travel tips\n🔒 **Security**: Safe travel practices and financial security abroad\n\nWhat would you like to know about?`
+          },
+          
+          travel: {
+            keywords: ['travel', 'trip', 'vacation', 'holiday', 'destination', 'visit'],
+            response: `I can provide comprehensive travel intelligence including:\n\n📊 **Current Conditions**: Real-time weather, safety, and political situation\n🌤️ **Weather Forecasts**: 5-day detailed forecasts with temperature and conditions\n🛡️ **Safety Information**: Crime rates, travel advisories, and security tips\n🎭 **Cultural Insights**: Local customs, etiquette, and cultural considerations\n💱 **Financial Tips**: Currency exchange, costs, and GLOBAL GO card benefits\n✈️ **Booking Assistance**: Flights, hotels, and travel packages\n\nWhich destination are you interested in?`
+          },
+          
+          weather: {
+            keywords: ['weather', 'temperature', 'forecast', 'climate', 'rain', 'sunny'],
+            response: `I can provide detailed weather information for any location including:\n\n🌡️ **Current Conditions**: Temperature, humidity, wind speed, and pressure\n📅 **5-Day Forecast**: Daily highs, lows, and weather conditions\n🌧️ **Precipitation**: Rain, snow, and storm predictions\n🌪️ **Severe Weather**: Alerts for extreme weather conditions\n🌍 **Climate Patterns**: Seasonal weather trends and best travel times\n\nJust ask me about the weather in any city or country!`
+          },
+          
+          safety: {
+            keywords: ['safety', 'secure', 'crime', 'dangerous', 'risk'],
+            response: `I can provide comprehensive safety information including:\n\n🛡️ **Risk Assessment**: Overall safety levels and crime statistics\n🚨 **Travel Advisories**: Government warnings and recommendations\n🏥 **Health & Medical**: Healthcare quality and medical facilities\n📞 **Emergency Services**: Police, medical, and embassy contacts\n💳 **Financial Security**: Safe payment methods and GLOBAL GO benefits\n\nWhich location would you like safety information about?`
+          }
+        };
+        
+        // Check for topic matches
+        for (const [topic, data] of Object.entries(topics)) {
+          if (data.keywords.some(keyword => lowerMessage.includes(keyword))) {
+            return data.response;
+          }
+        }
+        
+        // GLOBAL GO specific responses
+        const kb = {
+          plans: {
+            free: { name: 'Free', markupPct: 1.5 },
+            premium: { name: 'Premium', markupPct: 0.5 },
+            elite: { name: 'Elite', markupPct: 0.25 }
+          },
+          features: [
+            'Spending is isolated from bank accounts (reduced exposure)',
+            'Predictable, transparent markups by plan',
+            'Load-only what you plan to spend (budget discipline)',
+            'Works internationally where major cards are accepted'
+          ],
+          comparisonsEdge: 'GLOBAL GO isolates daily spending from your primary accounts, adds predictable markups by plan, and helps enforce budgets by preloading funds — advantages many alternatives lack for reducing risk and overspending.'
+        };
+
+        // Extract numbers for fee calculations
+        function extractAmount(text) {
+          const match = text.replace(/[,\s]/g, '').match(/(?:rs|inr|₹|usd|\$)?\s*(\d+(?:\.\d+)?)/i);
+          if (!match) return null;
+          const amount = parseFloat(match[1]);
+          return isNaN(amount) ? null : amount;
+        }
+
+        function detectPlan(text) {
+          if (/elite/i.test(text)) return 'elite';
+          if (/premium/i.test(text)) return 'premium';
+          if (/free/i.test(text)) return 'free';
+          return null;
+        }
+
+        function calcMarkup(amount, planKey) {
+          const plan = kb.plans[planKey || 'free'] || kb.plans.free;
+          const fee = amount * (plan.markupPct / 100);
+          return { plan: plan.name, pct: plan.markupPct, fee: Math.round(fee * 100) / 100 };
+        }
+
+        function currency(amount) {
+          return '₹' + Number(amount).toLocaleString('en-IN');
+        }
+
+        // Comparison intent
+        const isComparison = /(compare|\bvs\b|versus|alternative|better than|pros and cons|pros\/cons|which is better)/i.test(lowerMessage);
+
+        // Route: fees/markups calculation
+        if (/(fee|fees|cost|markup|markups|charge|charges)/i.test(lowerMessage)) {
+          const amt = extractAmount(lowerMessage);
+          const planKey = detectPlan(lowerMessage) || 'free';
+          if (amt) {
+            const r = calcMarkup(amt, planKey);
+            return `For a ${r.plan} plan transaction of ${currency(amt)}, the markup is ${r.pct}% ≈ ${currency(r.fee)}.\n\nTip: Choosing Premium or Elite reduces the per-transaction markup. GLOBAL GO keeps these costs transparent so you can plan spending precisely.`;
+          }
+          const f = calcMarkup(10000, planKey);
+          return `GLOBAL GO markups by plan: Free ${kb.plans.free.markupPct}%, Premium ${kb.plans.premium.markupPct}%, Elite ${kb.plans.elite.markupPct}%. Example: on ${currency(10000)}, ${f.plan} markup ≈ ${currency(f.fee)}. Load only what you plan to spend to keep costs predictable.`;
+        }
+
+        // Route: travel/international
+        if (/(travel|international|abroad|fx|foreign)/i.test(lowerMessage)) {
+          return `Yes—GLOBAL GO works internationally where major cards are accepted. Preload funds before travel, pick a plan that matches your volume (Elite has the lowest markup), and use the dashboard to track spend in real time. ${kb.comparisonsEdge}`;
+        }
+
+        // Route: security/fraud
+        if (/(security|secure|safe|fraud|risk|compromised|hack)/i.test(lowerMessage)) {
+          return `GLOBAL GO is not linked to your bank account, so exposure is limited to the loaded balance. Combine this with plan-based markups and a preloaded budget to reduce both risk and overspending. For account actions (e.g., balance), use the dashboard for verification.`;
+        }
+
+        // Route: budgeting/saving
+        if (/(budget|budgeting|save|saving|50\/?30\/?20|discipline)/i.test(lowerMessage)) {
+          return `Use a fixed monthly preload (e.g., 50/30/20) and track categories on your dashboard. GLOBAL GO’s isolation prevents dipping into core savings, and the preloaded balance enforces your budget automatically.`;
+        }
+
+        // Route: investing — stocks, ETFs, mutual funds, crypto (detailed intent routing)
+        if (/(invest|investment|portfolio|stock|stocks|etf|mutual fund|mf|sip|bitcoin|crypto|ethereum|btc|eth)/i.test(lowerMessage)) {
+          // Specific comparisons
+          if (/(stock|stocks).*?(mutual fund|mf)|mutual fund.*?stock|stock.*?etf|etf.*?stock|mutual fund.*?etf|etf.*?mutual fund|index fund.*?etf|etf.*?index fund|active.*?passive|passive.*?active|lump sum.*?sip|sip.*?lump sum/i.test(lowerMessage)) {
+            return `Comparison summary:\n- Stocks: Higher potential return and volatility; requires research, position sizing, and diversification.\n- Mutual Funds (incl. index funds): Diversified, professionally managed; expense ratios apply; good for SIPs and long-term goals.\n- ETFs: Like mutual funds but trade intraday; generally lower fees, transparent holdings.\n- Active vs Passive: Active seeks alpha (higher fees, manager risk); Passive tracks indexes (lower fees, tax efficient).\n- SIP vs Lump Sum: SIP smooths volatility; Lump sum may outperform if markets trend up—consider valuation and risk tolerance.\n\nGlobal Go edge: Keep investing cash flows separate from day-to-day spending by preloading discretionary budgets on GLOBAL GO. This reduces the risk of overspending and keeps investment capital untouched.`;
+          }
+
+          // Valuation and metrics
+          if (/(pe|p\/e|peg|free cash flow|fcf|dividend|yield|roe|roce|margin|valuation|undervalue|overvalue)/i.test(lowerMessage)) {
+            return `Valuation toolkit:\n- P/E and PEG: Earnings-based multiples; compare against sector and growth rates.\n- FCF Yield: Cash-based lens; favors durable cash generators.\n- ROE/ROCE & Margins: Quality and efficiency indicators.\n- Dividends: Assess payout ratio, dividend safety, and growth history.\nTriangulate multiple metrics and business moat. Use position sizing and stop-loss or re-evaluation triggers.\n\nKeep operational spend isolated with GLOBAL GO so portfolio decisions are not influenced by near-term cash needs.`;
+          }
+
+          // Asset allocation and risk
+          if (/(asset allocation|rebalance|risk|volatility|drawdown|beta|hedge|diversify|diversification)/i.test(lowerMessage)) {
+            return `Asset allocation guide:\n- Define goal, horizon, and max drawdown you can tolerate.\n- Blend equity, debt, and alternatives to target risk/return.\n- Rebalance on schedule or bands (e.g., ±5%).\n- Use low-cost index funds/ETFs as core; satellites for alpha ideas.\n\nBudget discipline: preload monthly discretionary spend on GLOBAL GO so market volatility doesn’t spill into your day-to-day cash flow.`;
+          }
+
+          // Taxes and accounts (high-level, not jurisdiction-specific)
+          if (/(tax|taxes|capital gains|ltcg|stcg|harvest|harvesting)/i.test(lowerMessage)) {
+            return `Tax considerations (general):\n- Prefer longer holding periods for favorable capital gains where applicable.\n- Use tax-efficient funds/ETFs; avoid unnecessary turnover.\n- Consider loss-harvesting rules in your jurisdiction.\nConsult a licensed tax professional for specifics. Use GLOBAL GO to ring-fence spending so you don’t dip into earmarked investment funds.`;
+          }
+
+          // Crypto-specific
+          if (/(bitcoin|btc|ethereum|eth|crypto|wallet|exchange|custody|cold storage|seed phrase)/i.test(lowerMessage)) {
+            return `Crypto basics:\n- Custody: Exchange, software wallet, or hardware wallet; understand seed phrase security.\n- Sizing: Start small; expect high volatility and regulatory risk.\n- Vehicles: Direct coins, diversified baskets, or ETFs where available.\n- Hygiene: Use 2FA, whitelist withdrawals, and beware of phishing.\nGLOBAL GO tip: Keep daily spend on GLOBAL GO; fund exchanges from separate accounts to reduce exposure if platforms are compromised.`;
+          }
+
+          // SIPs and contribution strategy
+          if (/(sip|dca|dollar cost averaging|systematic investment)/i.test(lowerMessage)) {
+            return `Systematic investing (SIP/DCA):\n- Automate fixed contributions across low-cost index funds/ETFs.\n- Pair with periodic rebalancing.\n- Increase contribution when income rises (“save more tomorrow”).\nUse GLOBAL GO to cap discretionary spending, preserving your monthly investable surplus.`;
+          }
+
+          // Default investing guidance (only if none of the above matched)
+          return `Playbook:\n- Build an emergency fund (3–6 months).\n- Core: low-cost broad-market index funds/ETFs; Satellite: high-conviction stocks.\n- Automate contributions; rebalance on schedule.\n- Size crypto modestly, understand custody.\n- Keep daily spending isolated with GLOBAL GO to protect investable capital.`;
+        }
+
+        // Route: credit/loans/debt
+        if (/(credit|credit score|loan|debt|emi|apr|interest)/i.test(lowerMessage)) {
+          return `Improve credit by paying on time and keeping utilization low; prioritize high-APR debt (avalanche) or smallest first (snowball) to build momentum. Use GLOBAL GO for discretionary spend to avoid touching funds allocated for repayments.`;
+        }
+
+        // Route: business/startup finance
+        if (/(startup|unit economics|runway|burn|cac|ltv|pricing|treasury|working capital)/i.test(lowerMessage)) {
+          return `Focus on unit economics (LTV/CAC), cash runway, and pricing power. Separate operational spend from reserves; a preloaded GLOBAL GO flow gives tighter control over discretionary outlays and reduces fraud exposure for day-to-day purchases.`;
+        }
+
+        // Route: explicit comparisons
+        if (isComparison) {
+          return `Quick comparison: Alternatives may offer rewards or credit, but GLOBAL GO emphasizes risk isolation (not bank-linked), predictable markups by plan, and strict budget control via preloading. For travelers and security-focused users, this often translates to lower exposure and better spending discipline.`;
+        }
+
+        // Definition intent: "what is", "define", "explain" for finance terms
+        if (/(^|\s)(what is|what's|define|explain)\s+/i.test(lowerMessage)) {
+          // Simple term extraction
+          const termMatch = lowerMessage.match(/(?:what is|what's|define|explain)\s+([^?\n\.]+)/i);
+          const rawTerm = termMatch ? termMatch[1].trim() : '';
+          const term = rawTerm.replace(/\.$/, '').toLowerCase();
+
+          const definitions = {
+            'stock market': `The stock market is a marketplace where ownership shares of companies (stocks) are issued, bought, and sold.\n- Purpose: Helps companies raise capital and allows investors to participate in growth.\n- How it works: Companies list shares via IPOs in the primary market; afterward, investors trade those shares between themselves in the secondary market.\n- Where: Exchanges (e.g., NYSE, NASDAQ, NSE, BSE).\n- Prices: Move with earnings, interest rates, news, and investor sentiment.\n- Indices: Baskets like S&P 500, NIFTY 50 track overall performance.\n- Risks: Volatility and potential losses; diversify and invest with a plan.\nGlobal Go tie-in: Keep day-to-day spending isolated with GLOBAL GO so market swings don't affect essential cash flow.`,
+            'mutual fund': `A mutual fund pools money from many investors to buy a diversified portfolio (stocks/bonds).\n- Benefits: Diversification, professional management.\n- Costs: Expense ratio.\n- Types: Active (manager selects) vs Passive/index (tracks an index).\n- Access: SIPs and lump sums.\nGlobal Go tie-in: Budget your monthly SIP by preloading discretionary spend on GLOBAL GO.`,
+            'etf': `An Exchange-Traded Fund (ETF) is a basket of securities that trades on an exchange like a stock.\n- Pros: Diversification, typically lower fees, intraday liquidity.\n- Types: Broad-market, sector, factor, bond, commodity.\nGlobal Go tie-in: Use GLOBAL GO to separate everyday spend from investment cash.`,
+            'bond': `A bond is a loan from investors to a borrower (government/corporate) in exchange for periodic interest and principal repayment.\n- Risk: Interest rate risk, credit/default risk.\n- Role: Stabilizer vs stocks.`,
+            'inflation': `Inflation is a sustained rise in prices over time, reducing purchasing power.\n- Drivers: Demand, supply shocks, monetary conditions.\n- Hedge: Consider assets with real growth or inflation linkage.`,
+            'interest rate': `Interest rate is the cost of borrowing money, set by markets and/or central banks.\n- Effects: Higher rates reduce valuations/borrowing; lower rates stimulate activity.`,
+            'credit score': `A credit score is a numerical measure of your creditworthiness used by lenders.\n- Drivers: On-time payments, utilization, age of credit, mix, inquiries.\n- Improve: Pay on time, keep balances low, avoid unnecessary hard pulls.`,
+            'dividend': `A dividend is a payment made by corporations to shareholders from company profits.\n- Types: Cash dividends, stock dividends, special dividends.\n- Yield: Annual dividend per share divided by stock price.\n- Growth: Companies that consistently increase dividends over time.\n- Tax: May be taxed differently than capital gains.`,
+            'portfolio': `A portfolio is a collection of financial investments like stocks, bonds, commodities, cash equivalents.\n- Diversification: Spread risk across different assets and sectors.\n- Asset allocation: Mix of stocks, bonds, and other investments based on goals and risk tolerance.\n- Rebalancing: Periodically adjusting to maintain target allocation.`,
+            'cryptocurrency': `Cryptocurrency is a digital currency secured by cryptography and typically decentralized.\n- Bitcoin: First and largest cryptocurrency by market cap.\n- Ethereum: Platform for smart contracts and decentralized applications.\n- Blockchain: Underlying technology that records transactions.\n- Volatility: High price swings make it a speculative investment.\n- Storage: Digital wallets with private keys for security.`,
+            'forex': `Foreign exchange (Forex) is the global market for trading national currencies.\n- Pairs: Currencies traded in pairs like EUR/USD, GBP/JPY.\n- Leverage: Often highly leveraged, increasing both potential gains and losses.\n- Factors: Economic indicators, interest rates, political stability affect exchange rates.\n- Risk: High volatility and leverage make it very risky for beginners.`,
+            'ipo': `Initial Public Offering (IPO) is when a private company first sells shares to the public.\n- Process: Company files with regulators, sets price range, and goes public.\n- Underwriters: Investment banks help price and sell the shares.\n- Lock-up period: Insiders typically can't sell immediately after IPO.\n- Risk: New public companies can be volatile and lack trading history.`,
+            'options': `Options are financial contracts giving the right (not obligation) to buy or sell an asset at a specific price.\n- Call options: Right to buy at strike price.\n- Put options: Right to sell at strike price.\n- Premium: Cost to purchase the option.\n- Expiration: Options have limited time before they expire.\n- Risk: Can lose entire premium if option expires worthless.`,
+            'futures': `Futures are contracts to buy or sell an asset at a predetermined price on a future date.\n- Standardized: Traded on exchanges with standard contract sizes.\n- Margin: Requires initial margin deposit, can be highly leveraged.\n- Settlement: Can be cash-settled or require physical delivery.\n- Risk: High leverage means significant potential gains or losses.`,
+            'reit': `Real Estate Investment Trust (REIT) is a company that owns or finances income-producing real estate.\n- Types: Equity REITs own properties, mortgage REITs finance real estate.\n- Dividends: Required to distribute at least 90% of taxable income.\n- Liquidity: Publicly traded REITs offer liquidity unlike direct real estate.\n- Diversification: Provides real estate exposure without direct ownership.`,
+            'hedge fund': `A hedge fund is an investment fund that uses various strategies to generate returns.\n- Strategies: Long/short equity, arbitrage, derivatives, leverage.\n- Accredited investors: Typically limited to wealthy individuals and institutions.\n- Fees: Usually charge management fee plus performance fee (2 and 20).\n- Risk: Can use high leverage and complex strategies increasing risk.`,
+            'market cap': `Market capitalization is the total value of a company's shares in the stock market.\n- Calculation: Share price multiplied by number of outstanding shares.\n- Categories: Large-cap (>$10B), mid-cap ($2-10B), small-cap (<$2B).\n- Significance: Indicates company size and often correlates with stability.\n- Weight: Many index funds weight holdings by market cap.`,
+            'pe ratio': `Price-to-Earnings ratio compares a company's stock price to its earnings per share.\n- Calculation: Stock price divided by earnings per share (EPS).\n- Interpretation: Higher P/E may indicate growth expectations or overvaluation.\n- Comparison: Compare to industry peers and historical averages.\n- Limitations: Based on past earnings, doesn't predict future performance.`,
+            'compound interest': `Compound interest is interest calculated on the initial principal plus accumulated interest.\n- Formula: A = P(1 + r/n)^(nt) where P=principal, r=rate, n=compounds per year, t=time.\n- Power: Small amounts can grow significantly over long periods.\n- Frequency: More frequent compounding increases returns.\n- Investment: Key concept for long-term wealth building.`
+          };
+
+          // Exact known term
+          if (definitions[term]) {
+            return definitions[term];
+          }
+
+          // Generic definition template
+          return `Here’s a concise explanation of ${rawTerm}:\n- Definition: A finance concept related to money, markets, or risk.\n- Practical use: Consider how it affects returns, cash flow, or borrowing costs.\n- Risk: Understand volatility, default, liquidity, and time horizon.\nIf you share more context (investing vs budgeting vs business), I can tailor it. GLOBAL GO helps by isolating daily spending from funds earmarked for this purpose.`;
+        }
+
+        // General help and unknown queries
+        if (/help|what can you do|what do you do/i.test(lowerMessage)) {
+          return `I can help with investing, budgeting, credit, travel spending, business finance, fees/markups, and your GLOBAL GO card. Ask me to compare options or calculate markups for a specific amount (e.g., “fees for ₹12,500 on Elite”).`;
+        }
+
+        // Default
+        return `I’m specialized in finance and GLOBAL GO. Ask about fees, budgeting, investments, travel, credit, startup finance, or make a comparison. I’ll also show how GLOBAL GO gives you a practical edge for secure, disciplined spending.`;
+      }
+
+
+      async function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        addMessage(message, true);
+        chatInput.value = '';
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Thinking...';
+
+        try {
+          const aiResponse = await getAIResponse(message);
+          addMessage('<strong>Rosie:</strong> ' + aiResponse);
+          
+          // Speak the response if voice is enabled
+          if (window.GLOBAL_GO_CONFIG?.ENABLE_VOICE) {
+            speakText(aiResponse);
+          }
+        } catch (error) {
+          const errorMsg = 'I apologize, but I\'m having trouble connecting right now. Please try again later or contact support for immediate assistance.';
+          addMessage('<strong>Rosie:</strong> ' + errorMsg);
+          if (window.GLOBAL_GO_CONFIG?.ENABLE_VOICE) {
+            speakText(errorMsg);
+          }
+        }
+
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send';
+      }
+
+      // Event listeners
+      sendBtn.addEventListener('click', sendMessage);
+      chatInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          sendMessage();
+        }
+      });
+
+      voiceBtn.addEventListener('click', startListening);
+      stopVoiceBtn.addEventListener('click', stopListening);
+
+      // Initialize speech recognition
+      initSpeechRecognition();
+
+      // Support prefill from parent (global voice commands)
+      window.addEventListener('message', function(ev){
+        try {
+          if(ev && ev.data && ev.data.type === 'rosie_prefill' && typeof ev.data.text === 'string'){
+            chatInput.value = ev.data.text;
+            sendMessage();
+          }
+        } catch(_){}
+      });
+    });
+  </script>
+</body>
+</html>

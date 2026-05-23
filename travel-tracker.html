@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script src="./js/config.js"></script>
+<script src="./js/app.js"></script>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Tracker - AI-Powered Travel Intelligence | GLOBAL GO</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/auth-guard.js"></script>
+  <style>
+    .travel-tracker-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .destination-selector {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #f1f5f9;
+    }
+    
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    
+    .destination-card {
+      background: linear-gradient(135deg, #fff7ed, #ffffff);
+      border: 2px solid #fed7aa;
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .destination-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.15);
+      border-color: var(--gg-orange);
+    }
+    
+    .destination-card.selected {
+      border-color: var(--gg-orange);
+      background: linear-gradient(135deg, #fff1e6, #fff7ed);
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.2);
+    }
+    
+    .destination-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gg-orange), #fb923c);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .destination-card.selected::before {
+      transform: scaleX(1);
+    }
+    
+    .destination-flag {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    
+    .destination-name {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--gg-charcoal);
+      margin-bottom: 8px;
+    }
+    
+    .destination-currency {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gg-slate);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    
+    .currency-rate {
+      font-size: 11px;
+      color: var(--gg-muted);
+      margin-top: 2px;
+    }
+    
+    .danger-warning {
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      border: 2px solid #dc2626;
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #7f1d1d;
+      font-weight: 600;
+      text-align: center;
+    }
+    
+    .destination-region {
+      color: var(--gg-muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    
+    .destination-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .status-safe {
+      background: #dcfce7;
+      color: #166534;
+    }
+    
+    .status-caution {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .status-warning {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    
+    .status-danger {
+      background: #fecaca;
+      color: #7f1d1d;
+      border: 2px solid #dc2626;
+      font-weight: 700;
+      animation: pulse-danger 2s infinite;
+    }
+    
+    @keyframes pulse-danger {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .ai-insights {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #f1f5f9;
+    }
+    
+    .insights-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .ai-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gg-orange), #fb923c);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+    
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .insight-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.2s ease;
+    }
+    
+    .insight-card:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+    
+    .insight-category {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .category-icon {
+      font-size: 16px;
+    }
+    
+    .category-title {
+      font-weight: 600;
+      color: var(--gg-slate);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .insight-content {
+      color: var(--gg-charcoal);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    
+    .recommendations {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #f1f5f9;
+    }
+    
+    .recommendations-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .recommendation-section {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    
+    .do-section {
+      border-left: 4px solid var(--gg-success);
+    }
+    
+    .dont-section {
+      border-left: 4px solid var(--gg-danger);
+    }
+    
+    .recommendation-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .recommendation-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+    
+    .recommendation-item:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+    
+    .recommendation-icon {
+      font-size: 16px;
+      margin-top: 2px;
+    }
+    
+    .do-icon {
+      color: var(--gg-success);
+    }
+    
+    .dont-icon {
+      color: var(--gg-danger);
+    }
+    
+    .booking-integration {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #f1f5f9;
+    }
+    
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    
+    .booking-card {
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .booking-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      border-color: var(--gg-orange);
+    }
+    
+    .booking-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    
+    .booking-title {
+      font-weight: 600;
+      color: var(--gg-slate);
+      margin-bottom: 8px;
+    }
+    
+    .booking-description {
+      color: var(--gg-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    
+    .booking-btn {
+      background: var(--gg-orange);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    
+    .booking-btn:hover {
+      background: var(--gg-orange-600);
+    }
+    
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid var(--gg-orange);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    
+    .dot-safe { background: #16a34a; }
+    .dot-caution { background: #d97706; }
+    .dot-warning { background: #dc2626; }
+    .dot-danger { background: #b91c1c; }
+    
+    @media (max-width: 768px) {
+      .recommendations-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .destination-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header"></header>
+
+
+  <main class="container" style="padding: 40px 0;">
+    <div class="travel-tracker-container">
+      <h1>🌍 Track Countries with Rosie</h1>
+      <p class="meta">Get real-time insights and personalized recommendations for your travel destinations. Rosie monitors conditions and provides expert advice to ensure safe and enjoyable travels.</p>
+
+      <!-- Destination Selection -->
+      <div class="destination-selector">
+        <h2>Select Your Destinations</h2>
+        <p>Choose the countries or cities you're planning to visit. Rosie will monitor conditions and provide personalized recommendations.</p>
+        
+        <div class="destination-grid" id="destinationGrid">
+          <!-- Destinations will be populated by JavaScript -->
+        </div>
+        
+        <div style="margin-top: 20px;">
+          <button class="btn-primary" id="addCustomDestination" style="margin-right: 12px;">+ Add Custom Destination</button>
+          <button class="btn-outline" id="refreshConditions">🔄 Refresh Conditions</button>
+        </div>
+      </div>
+
+      <!-- AI Insights -->
+      <div class="ai-insights" id="aiInsights" style="display: none;">
+        <div class="insights-header">
+          <div class="ai-icon">🤖</div>
+          <div>
+            <h2>Rosie insights:</h2>
+            <p>Real-time analysis of current conditions for your selected destinations</p>
+          </div>
+        </div>
+        
+        <div class="insights-grid" id="insightsGrid">
+          <!-- Insights will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="recommendations" id="recommendations" style="display: none;">
+        <h2>🎯 Personalized Recommendations</h2>
+        <p>Based on current conditions and your travel profile, here's what you should know:</p>
+        
+        <div class="recommendations-grid">
+          <div class="recommendation-section do-section">
+            <h3>✅ Do's</h3>
+            <ul class="recommendation-list" id="dosList">
+              <!-- Do's will be populated by JavaScript -->
+            </ul>
+          </div>
+          
+          <div class="recommendation-section dont-section">
+            <h3>❌ Don'ts</h3>
+            <ul class="recommendation-list" id="dontsList">
+              <!-- Don'ts will be populated by JavaScript -->
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Integration -->
+      <div class="booking-integration">
+        <h2>✈️ Book Your Travel</h2>
+        <p>Seamlessly book flights and hotels with our integrated partners. All bookings are secure and authenticated through GLOBAL GO.</p>
+        
+        <div class="booking-grid">
+          <div class="booking-card" data-service="flights">
+            <div class="booking-icon">✈️</div>
+            <div class="booking-title">Flights</div>
+            <div class="booking-description">Book with major airlines worldwide</div>
+            <button class="booking-btn">Search Flights</button>
+          </div>
+          
+          <div class="booking-card" data-service="hotels">
+            <div class="booking-icon">🏨</div>
+            <div class="booking-title">Hotels</div>
+            <div class="booking-description">Find the perfect accommodation</div>
+            <button class="booking-btn">Search Hotels</button>
+          </div>
+          
+          <div class="booking-card" data-service="packages">
+            <div class="booking-icon">🎒</div>
+            <div class="booking-title">Travel Packages</div>
+            <div class="booking-description">Complete travel solutions</div>
+            <button class="booking-btn">View Packages</button>
+          </div>
+          
+          <div class="booking-card" data-service="insurance">
+            <div class="booking-icon">🛡️</div>
+            <div class="booking-title">Travel Insurance</div>
+            <div class="booking-description">Protect your journey</div>
+            <button class="booking-btn">Get Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand">
+        <picture>
+          <source srcset="./assets/company-logo.png" type="image/png" />
+          <source srcset="./assets/company-logo.jpg" type="image/jpeg" />
+          <img src="./assets/logo.svg" alt="GLOBAL GO" class="brand-logo" height="28" />
+        </picture>
+        <span>GLOBAL GO</span>
+      </div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+    <div class="container row" style="margin-top:10px; gap:16px; flex-wrap:wrap;">
+      <div class="muted" style="flex:1 1 200px;">© 2025 GLOBAL GO. All rights reserved.</div>
+      <nav class="links" style="gap:12px;">
+        <a href="./pricing.html">Pricing & Markups</a>
+        <a href="./kyc.html">KYC Policy</a>
+        <a href="./contact.html">Support</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/travel-ai.js"></script>
+  <script src="./js/booking-integration.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Travel Tracker page loaded');
+      console.log('GLOBAL_GO_CONFIG:', window.GLOBAL_GO_CONFIG);
+      console.log('TravelAI available:', typeof window.TravelAI);
+      console.log('BookingIntegration available:', typeof window.BookingIntegration);
+      
+      const destinationGrid = document.getElementById('destinationGrid');
+      const aiInsights = document.getElementById('aiInsights');
+      const recommendations = document.getElementById('recommendations');
+      const insightsGrid = document.getElementById('insightsGrid');
+      const dosList = document.getElementById('dosList');
+      const dontsList = document.getElementById('dontsList');
+      const refreshBtn = document.getElementById('refreshConditions');
+      const addCustomBtn = document.getElementById('addCustomDestination');
+
+      // Sample destinations data with enhanced country information
+      const destinations = [
+        { id: 'japan', name: 'Japan', region: 'Asia', flag: '🇯🇵', status: 'safe', currency: 'JPY', currencySymbol: '¥' },
+        { id: 'france', name: 'France', region: 'Europe', flag: '🇫🇷', status: 'caution', currency: 'EUR', currencySymbol: '€' },
+        { id: 'usa', name: 'United States', region: 'North America', flag: '🇺🇸', status: 'safe', currency: 'USD', currencySymbol: '$' },
+        { id: 'australia', name: 'Australia', region: 'Oceania', flag: '🇦🇺', status: 'safe', currency: 'AUD', currencySymbol: 'A$' },
+        { id: 'brazil', name: 'Brazil', region: 'South America', flag: '🇧🇷', status: 'warning', currency: 'BRL', currencySymbol: 'R$' },
+        { id: 'india', name: 'India', region: 'Asia', flag: '🇮🇳', status: 'safe', currency: 'INR', currencySymbol: '₹' },
+        { id: 'uk', name: 'United Kingdom', region: 'Europe', flag: '🇬🇧', status: 'caution', currency: 'GBP', currencySymbol: '£' },
+        { id: 'canada', name: 'Canada', region: 'North America', flag: '🇨🇦', status: 'safe', currency: 'CAD', currencySymbol: 'C$' },
+        { id: 'pakistan', name: 'Pakistan', region: 'Asia', flag: '🇵🇰', status: 'danger', currency: 'PKR', currencySymbol: '₨' },
+        { id: 'germany', name: 'Germany', region: 'Europe', flag: '🇩🇪', status: 'safe', currency: 'EUR', currencySymbol: '€' },
+        { id: 'china', name: 'China', region: 'Asia', flag: '🇨🇳', status: 'caution', currency: 'CNY', currencySymbol: '¥' },
+        { id: 'italy', name: 'Italy', region: 'Europe', flag: '🇮🇹', status: 'safe', currency: 'EUR', currencySymbol: '€' },
+        { id: 'spain', name: 'Spain', region: 'Europe', flag: '🇪🇸', status: 'safe', currency: 'EUR', currencySymbol: '€' },
+        { id: 'thailand', name: 'Thailand', region: 'Asia', flag: '🇹🇭', status: 'safe', currency: 'THB', currencySymbol: '฿' },
+        { id: 'mexico', name: 'Mexico', region: 'North America', flag: '🇲🇽', status: 'caution', currency: 'MXN', currencySymbol: '$' },
+        { id: 'south-korea', name: 'South Korea', region: 'Asia', flag: '🇰🇷', status: 'safe', currency: 'KRW', currencySymbol: '₩' },
+        { id: 'singapore', name: 'Singapore', region: 'Asia', flag: '🇸🇬', status: 'safe', currency: 'SGD', currencySymbol: 'S$' },
+        { id: 'uae', name: 'United Arab Emirates', region: 'Middle East', flag: '🇦🇪', status: 'safe', currency: 'AED', currencySymbol: 'د.إ' },
+        { id: 'turkey', name: 'Turkey', region: 'Europe/Asia', flag: '🇹🇷', status: 'caution', currency: 'TRY', currencySymbol: '₺' },
+        { id: 'russia', name: 'Russia', region: 'Europe/Asia', flag: '🇷🇺', status: 'warning', currency: 'RUB', currencySymbol: '₽' }
+      ];
+
+      let selectedDestinations = [];
+
+      // Currency exchange rates (base: USD)
+      const exchangeRates = {
+        'USD': 1.00,
+        'EUR': 0.85,
+        'GBP': 0.73,
+        'JPY': 110.50,
+        'CAD': 1.25,
+        'AUD': 1.35,
+        'INR': 88.13,
+        'CNY': 6.45,
+        'BRL': 5.20,
+        'PKR': 283.46,
+        'THB': 33.25,
+        'MXN': 18.75,
+        'KRW': 1180.00,
+        'SGD': 1.35,
+        'AED': 3.67,
+        'TRY': 8.45,
+        'RUB': 75.80
+      };
+
+      // Home country (India) for currency conversion
+      const homeCurrency = 'INR';
+      const homeCurrencySymbol = '₹';
+
+      // Calculate currency conversion rate
+      function getCurrencyRate(targetCurrency) {
+        if (targetCurrency === homeCurrency) return '1.00';
+        const targetRate = exchangeRates[targetCurrency] || 1;
+        const homeRate = exchangeRates[homeCurrency] || 1;
+        const conversionRate = homeRate / targetRate;
+        return conversionRate.toFixed(2);
+      }
+
+      // Render destinations
+      function renderDestinations() {
+        destinationGrid.innerHTML = destinations.map(dest => {
+          const currencyRate = getCurrencyRate(dest.currency);
+          const isDangerous = dest.status === 'danger';
+          
+          return `
+            <div class="destination-card ${selectedDestinations.includes(dest.id) ? 'selected' : ''}" 
+                 data-destination="${dest.id}">
+              <div class="destination-flag">${dest.flag}</div>
+              <div class="destination-name">${dest.name}</div>
+              <div class="destination-region">${dest.region}</div>
+              <div class="destination-currency">
+                ${dest.currencySymbol} ${dest.currency}
+                <div class="currency-rate">1 ${dest.currency} = ${currencyRate} ${homeCurrencySymbol}</div>
+              </div>
+              <div class="status-indicator status-${dest.status}">
+                <div class="status-dot dot-${dest.status}"></div>
+                ${dest.status.toUpperCase()}
+              </div>
+              ${isDangerous ? `
+                <div class="danger-warning">
+                  ⚠️ HIGH RISK: Terrorism, political instability, and security threats
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Toggle destination selection
+      destinationGrid.addEventListener('click', function(e) {
+        const card = e.target.closest('.destination-card');
+        if (!card) return;
+
+        const destinationId = card.dataset.destination;
+        const index = selectedDestinations.indexOf(destinationId);
+        
+        if (index > -1) {
+          selectedDestinations.splice(index, 1);
+          card.classList.remove('selected');
+        } else {
+          selectedDestinations.push(destinationId);
+          card.classList.add('selected');
+        }
+
+        if (selectedDestinations.length > 0) {
+          loadAIInsights();
+        } else {
+          aiInsights.style.display = 'none';
+          recommendations.style.display = 'none';
+        }
+      });
+
+      // Initialize services with error handling
+      let travelAI, bookingIntegration;
+      
+      try {
+        if (typeof window.TravelAI !== 'undefined') {
+          travelAI = new window.TravelAI();
+          console.log('TravelAI initialized successfully');
+        } else {
+          console.error('TravelAI class not found');
+        }
+      } catch (error) {
+        console.error('Error initializing TravelAI:', error);
+      }
+      
+      try {
+        if (typeof window.BookingIntegration !== 'undefined') {
+          bookingIntegration = new window.BookingIntegration();
+          console.log('BookingIntegration initialized successfully');
+        } else {
+          console.error('BookingIntegration class not found');
+        }
+      } catch (error) {
+        console.error('Error initializing BookingIntegration:', error);
+      }
+
+      // Load AI insights for selected destinations
+      async function loadAIInsights() {
+        aiInsights.style.display = 'block';
+        recommendations.style.display = 'block';
+        
+        // Show loading state
+        insightsGrid.innerHTML = '<div class="loading-spinner"></div>';
+        
+        try {
+          if (travelAI) {
+            // Get real AI insights for each selected destination
+            const insightsPromises = selectedDestinations.map(dest => 
+              travelAI.getTravelConditions(destinations.find(d => d.id === dest).name)
+            );
+            
+            const conditionsData = await Promise.all(insightsPromises);
+            const recommendationsData = await Promise.all(
+              selectedDestinations.map(dest => 
+                travelAI.getTravelRecommendations(destinations.find(d => d.id === dest).name)
+              )
+            );
+            
+            renderInsights(conditionsData);
+            renderRecommendations(recommendationsData);
+          } else {
+            // Fallback to demo data
+            console.log('Using fallback data for insights');
+            const fallbackInsights = getFallbackInsights(selectedDestinations);
+            renderInsights(fallbackInsights);
+            renderRecommendations(fallbackInsights);
+          }
+        } catch (error) {
+          console.error('Error loading insights:', error);
+          insightsGrid.innerHTML = '<p>Unable to load insights. Please try again.</p>';
+        }
+      }
+
+      // Fallback insights function with enhanced country-specific data
+      function getFallbackInsights(selectedDestinations) {
+        return selectedDestinations.map(destId => {
+          const dest = destinations.find(d => d.id === destId);
+          
+          // Special handling for Pakistan and other high-risk countries
+          if (destId === 'pakistan') {
+            return {
+              geographical: {
+                weather: 'Variable, monsoon season risks',
+                naturalDisasters: 'High earthquake risk, flooding',
+                terrain: 'Mountainous regions, security concerns',
+                climate: 'Hot summers, monsoon rains',
+                riskLevel: 'high'
+              },
+              political: {
+                stability: 'Highly unstable',
+                travelAdvisories: 'CRITICAL - Avoid all travel',
+                visaRequirements: 'Restricted, security clearance needed',
+                governmentTravel: 'Strongly discouraged',
+                riskLevel: 'critical'
+              },
+              environmental: {
+                airQuality: 'Poor in urban areas',
+                pollution: 'High industrial pollution',
+                waterQuality: 'Unsafe - bottled water only',
+                environmentalHazards: 'Severe air pollution, contaminated water',
+                riskLevel: 'high'
+              },
+              cultural: {
+                socialNorms: 'Conservative Islamic society',
+                language: 'Urdu, English limited',
+                dressCode: 'Strict modest dress required',
+                socialEtiquette: 'Highly conservative',
+                riskLevel: 'medium'
+              },
+              religious: {
+                religiousObservances: 'Strict Islamic practices',
+                religiousTolerance: 'Low for non-Muslims',
+                religiousSites: 'Restricted access',
+                religiousDress: 'Mandatory conservative dress',
+                riskLevel: 'high'
+              },
+              safety: {
+                crimeRate: 'Very High',
+                terrorism: 'CRITICAL THREAT - Active terrorist groups',
+                healthSafety: 'Poor medical facilities',
+                emergencyServices: 'Unreliable',
+                riskLevel: 'critical'
+              },
+              overallRisk: 'critical'
+            };
+          }
+          
+          // Default safe country profile
+          return {
+            geographical: {
+              weather: 'Stable conditions expected',
+              naturalDisasters: 'Low risk',
+              terrain: 'Generally accessible',
+              climate: 'Temperate',
+              riskLevel: dest.status === 'warning' ? 'medium' : 'low'
+            },
+            political: {
+              stability: dest.status === 'warning' ? 'Moderate concerns' : 'Stable',
+              travelAdvisories: dest.status === 'caution' ? 'Exercise caution' : 'None current',
+              visaRequirements: 'Standard',
+              governmentTravel: 'Available',
+              riskLevel: dest.status === 'warning' ? 'medium' : 'low'
+            },
+            environmental: {
+              airQuality: 'Good',
+              pollution: 'Low to moderate',
+              waterQuality: 'Safe',
+              environmentalHazards: 'Minimal',
+              riskLevel: 'low'
+            },
+            cultural: {
+              socialNorms: 'Respectful',
+              language: 'English common',
+              dressCode: 'Modest',
+              socialEtiquette: 'Standard',
+              riskLevel: 'low'
+            },
+            religious: {
+              religiousObservances: 'Various',
+              religiousTolerance: 'High',
+              religiousSites: 'Open',
+              religiousDress: 'Respectful',
+              riskLevel: 'low'
+            },
+            safety: {
+              crimeRate: dest.status === 'warning' ? 'Moderate' : 'Low',
+              terrorism: dest.status === 'warning' ? 'Elevated' : 'Low',
+              healthSafety: 'Good',
+              emergencyServices: 'Reliable',
+              riskLevel: dest.status === 'warning' ? 'medium' : 'low'
+            },
+            overallRisk: dest.status === 'warning' ? 'medium' : 'low'
+          };
+        });
+      }
+
+      // Get AI insights (simulated)
+      async function getAIInsights(destinations) {
+        // This would normally call your AI service
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            const insights = {
+              geographical: {
+                title: 'Geographical Conditions',
+                icon: '🌍',
+                content: 'Current weather patterns show stable conditions across selected destinations. Monitor for seasonal changes and prepare accordingly.'
+              },
+              political: {
+                title: 'Political Climate',
+                icon: '🏛️',
+                content: 'Political stability varies by region. Some areas may have travel advisories in effect. Check embassy websites for updates.'
+              },
+              environmental: {
+                title: 'Environmental Factors',
+                icon: '🌱',
+                content: 'Air quality and environmental conditions are generally good. Some regions may have seasonal considerations for air quality.'
+              },
+              cultural: {
+                title: 'Cultural Considerations',
+                icon: '🎭',
+                content: 'Respect local customs and traditions. Research cultural norms, dress codes, and social etiquette before traveling.'
+              },
+              religious: {
+                title: 'Religious Observances',
+                icon: '⛪',
+                content: 'Be aware of religious holidays and observances that may affect business hours, transportation, and cultural activities.'
+              },
+              safety: {
+                title: 'Safety & Security',
+                icon: '🛡️',
+                content: 'Overall safety levels are good. Exercise normal precautions, keep emergency contacts handy, and stay informed about local conditions.'
+              }
+            };
+            resolve(insights);
+          }, 1500);
+        });
+      }
+
+      // Render insights
+      function renderInsights(conditionsData) {
+        const insights = {
+          geographical: {
+            title: 'Geographical Conditions',
+            icon: '🌍',
+            content: conditionsData.map(data => 
+              `Weather: ${data.geographical.weather} | Natural Disasters: ${data.geographical.naturalDisasters} | Risk: ${data.geographical.riskLevel.toUpperCase()}`
+            ).join(' | ')
+          },
+          political: {
+            title: 'Political Climate',
+            icon: '🏛️',
+            content: conditionsData.map(data => 
+              `Stability: ${data.political.stability} | Advisories: ${data.political.travelAdvisories} | Risk: ${data.political.riskLevel.toUpperCase()}`
+            ).join(' | ')
+          },
+          environmental: {
+            title: 'Environmental Factors',
+            icon: '🌱',
+            content: conditionsData.map(data => 
+              `Air Quality: ${data.environmental.airQuality} | Pollution: ${data.environmental.pollution} | Risk: ${data.environmental.riskLevel.toUpperCase()}`
+            ).join(' | ')
+          },
+          cultural: {
+            title: 'Cultural Considerations',
+            icon: '🎭',
+            content: conditionsData.map(data => 
+              `Social Norms: ${data.cultural.socialNorms} | Language: ${data.cultural.language} | Risk: ${data.cultural.riskLevel.toUpperCase()}`
+            ).join(' | ')
+          },
+          religious: {
+            title: 'Religious Observances',
+            icon: '⛪',
+            content: conditionsData.map(data => 
+              `Tolerance: ${data.religious.religiousTolerance} | Sites: ${data.religious.religiousSites} | Risk: ${data.religious.riskLevel.toUpperCase()}`
+            ).join(' | ')
+          },
+          safety: {
+            title: 'Safety & Security',
+            icon: '🛡️',
+            content: conditionsData.map(data => 
+              `Crime: ${data.safety.crimeRate} | Terrorism: ${data.safety.terrorism} | Risk: ${data.safety.riskLevel.toUpperCase()}`
+            ).join(' | ')
+          }
+        };
+
+        insightsGrid.innerHTML = Object.values(insights).map(insight => `
+          <div class="insight-card">
+            <div class="insight-category">
+              <span class="category-icon">${insight.icon}</span>
+              <span class="category-title">${insight.title}</span>
+            </div>
+            <div class="insight-content">${insight.content}</div>
+          </div>
+        `).join('');
+      }
+
+      // Render recommendations
+      function renderRecommendations(recommendationsData) {
+        // Combine recommendations from all destinations
+        const allDos = new Set();
+        const allDonts = new Set();
+        
+        recommendationsData.forEach(rec => {
+          if (rec.dos) rec.dos.forEach(doItem => allDos.add(doItem));
+          if (rec.donts) rec.donts.forEach(dontItem => allDonts.add(dontItem));
+        });
+
+        // Convert to arrays and add GLOBAL GO specific recommendations
+        const dos = Array.from(allDos).concat([
+          'Use GLOBAL GO card for secure, budgeted spending',
+          'Preload your GLOBAL GO card before traveling',
+          'Monitor your GLOBAL GO spending through the dashboard',
+          'Keep your GLOBAL GO card separate from other cards'
+        ]);
+
+        const donts = Array.from(allDonts).concat([
+          'Don\'t rely solely on credit cards - use GLOBAL GO for daily expenses',
+          'Avoid making large purchases without proper verification',
+          'Don\'t share your GLOBAL GO card details with anyone'
+        ]);
+
+        dosList.innerHTML = dos.map(doItem => `
+          <li class="recommendation-item">
+            <span class="recommendation-icon do-icon">✓</span>
+            <span>${doItem}</span>
+          </li>
+        `).join('');
+
+        dontsList.innerHTML = donts.map(dontItem => `
+          <li class="recommendation-item">
+            <span class="recommendation-icon dont-icon">✗</span>
+            <span>${dontItem}</span>
+          </li>
+        `).join('');
+      }
+
+      // Refresh conditions
+      refreshBtn.addEventListener('click', function() {
+        if (selectedDestinations.length > 0) {
+          loadAIInsights();
+        }
+      });
+
+      // Add custom destination
+      addCustomBtn.addEventListener('click', function() {
+        const destination = prompt('Enter destination name:');
+        if (destination) {
+          const newDest = {
+            id: destination.toLowerCase().replace(/\s+/g, '-'),
+            name: destination,
+            region: 'Custom',
+            flag: '🌍',
+            status: 'safe'
+          };
+          destinations.push(newDest);
+          renderDestinations();
+        }
+      });
+
+      // Booking integration
+      document.querySelectorAll('.booking-card').forEach(card => {
+        card.addEventListener('click', async function() {
+          const service = this.dataset.service;
+          const destination = selectedDestinations.length > 0 ? 
+            destinations.find(d => d.id === selectedDestinations[0]).name : 'New York';
+          
+          try {
+            switch(service) {
+              case 'flights':
+                await handleFlightBooking(destination);
+                break;
+              case 'hotels':
+                await handleHotelBooking(destination);
+                break;
+              case 'packages':
+                await handlePackageBooking(destination);
+                break;
+              case 'insurance':
+                await handleInsuranceBooking(destination);
+                break;
+              default:
+                alert(`Redirecting to ${service} booking...`);
+            }
+          } catch (error) {
+            console.error('Booking error:', error);
+            alert('Unable to process booking request. Please try again.');
+          }
+        });
+      });
+
+      // Handle flight booking
+      async function handleFlightBooking(destination) {
+        try {
+          if (!bookingIntegration) {
+            alert('Booking service not available. Please try again later.');
+            return;
+          }
+
+          const departureDate = new Date();
+          departureDate.setDate(departureDate.getDate() + 30);
+          const returnDate = new Date(departureDate);
+          returnDate.setDate(returnDate.getDate() + 7);
+          
+          const flights = await bookingIntegration.searchFlights(
+            'NYC', 
+            destination, 
+            departureDate.toISOString().split('T')[0],
+            returnDate.toISOString().split('T')[0],
+            1
+          );
+          
+          if (flights && flights.length > 0) {
+            const flightInfo = flights[0];
+            const message = `Found flights to ${destination}:\n` +
+              `Airline: ${flightInfo.airline}\n` +
+              `Price: ${flightInfo.price}\n` +
+              `Duration: ${flightInfo.duration}\n` +
+              `Stops: ${flightInfo.stops}\n\n` +
+              `Would you like to proceed with booking?`;
+            
+            if (confirm(message)) {
+              // In a real implementation, this would redirect to booking
+              window.open(flightInfo.bookingUrl, '_blank');
+            }
+          } else {
+            alert('No flights found for the selected destination.');
+          }
+        } catch (error) {
+          console.error('Flight booking error:', error);
+          alert('Unable to search for flights. Please try again later.');
+        }
+      }
+
+      // Handle hotel booking
+      async function handleHotelBooking(destination) {
+        const checkIn = new Date();
+        checkIn.setDate(checkIn.getDate() + 30);
+        const checkOut = new Date(checkIn);
+        checkOut.setDate(checkOut.getDate() + 3);
+        
+        const hotels = await bookingIntegration.searchHotels(
+          destination,
+          checkIn.toISOString().split('T')[0],
+          checkOut.toISOString().split('T')[0],
+          1,
+          1
+        );
+        
+        if (hotels && hotels.length > 0) {
+          const hotelInfo = hotels[0];
+          const message = `Found hotels in ${destination}:\n` +
+            `Hotel: ${hotelInfo.name}\n` +
+            `Price: ${hotelInfo.price}\n` +
+            `Rating: ${hotelInfo.rating}/5\n` +
+            `Amenities: ${hotelInfo.amenities.join(', ')}\n\n` +
+            `Would you like to proceed with booking?`;
+          
+          if (confirm(message)) {
+            window.open(hotelInfo.bookingUrl, '_blank');
+          }
+        } else {
+          alert('No hotels found for the selected destination.');
+        }
+      }
+
+      // Handle package booking
+      async function handlePackageBooking(destination) {
+        const departureDate = new Date();
+        departureDate.setDate(departureDate.getDate() + 30);
+        
+        const packages = await bookingIntegration.getTravelPackages(
+          destination,
+          departureDate.toISOString().split('T')[0],
+          7,
+          1
+        );
+        
+        if (packages && packages.length > 0) {
+          const packageInfo = packages[0];
+          const message = `Found travel packages to ${destination}:\n` +
+            `Package: ${packageInfo.name}\n` +
+            `Price: ${packageInfo.price}\n` +
+            `Duration: ${packageInfo.duration}\n` +
+            `Includes: ${packageInfo.includes.join(', ')}\n\n` +
+            `Would you like to proceed with booking?`;
+          
+          if (confirm(message)) {
+            window.open(packageInfo.bookingUrl, '_blank');
+          }
+        } else {
+          alert('No travel packages found for the selected destination.');
+        }
+      }
+
+      // Handle insurance booking
+      async function handleInsuranceBooking(destination) {
+        const insurance = await bookingIntegration.getTravelInsurance(destination, 7, 1, 'comprehensive');
+        
+        const message = `Travel Insurance Options for ${destination}:\n\n` +
+          `Basic: ${insurance.basic.price} - ${insurance.basic.coverage}\n` +
+          `Comprehensive: ${insurance.comprehensive.price} - ${insurance.comprehensive.coverage}\n` +
+          `Premium: ${insurance.premium.price} - ${insurance.premium.coverage}\n\n` +
+          `Would you like to get a detailed quote?`;
+        
+        if (confirm(message)) {
+          alert('Redirecting to insurance provider for detailed quote...');
+        }
+      }
+
+      // Initialize
+      renderDestinations();
+    });
+  </script>
+</body>
+</html>

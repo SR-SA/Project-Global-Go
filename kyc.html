@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script src="./js/auth-guard1.js"></script>
+<head>
+  <script src="./js/config.js"></script>
+<script src="./js/app.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYC Verification</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/auth-guard.js"></script>
+</head>
+<body>
+  <header class="header"></header>
+
+
+  <main class="container" style="padding:40px 0;">
+    <h1 data-i18n="kyc_h1">KYC Verification</h1>
+    <p class="meta" data-i18n="kyc_meta">Provide your details to complete your KYC and start your journey with us.</p>
+
+    <div class="form-card">
+      <form id="kycForm" novalidate>
+        <div class="grid-2">
+          <div class="field"><label data-i18n="kyc_full_name">Full name</label><input id="kycName" required /></div>
+          <div class="field"><label data-i18n="kyc_dob">Date of birth</label><input id="kycDob" type="date" required /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label data-i18n="kyc_aadhar">Aadhar number</label><input id="kycAadhar" inputmode="numeric" maxlength="12" required /></div>
+          <div class="field"><label data-i18n="kyc_pan">PAN</label><input id="kycPan" maxlength="10" required /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label data-i18n="kyc_address">Address</label><input id="kycAddress" required /></div>
+          <div class="field"><label data-i18n="kyc_phone">Phone</label><input id="kycPhone" inputmode="tel" required /></div>
+        </div>
+        <div class="field"><label data-i18n="kyc_selfie">Selfie URL</label><input id="kycSelfie" placeholder="Link to selfie image" required /></div>
+        <div id="kycError" class="error" role="alert" style="display:none"></div>
+        <div class="cta-row"><button type="submit" class="btn-primary" id="kycSubmitBtn" data-i18n="kyc_submit">Submit for Verification</button></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand"><span class="logo"></span><span>GLOBAL GO</span></div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    (function(){
+      function setError(id, message){ var el=document.getElementById(id); if(!el) return; if(message){ el.textContent=message; el.style.display='block'; } else { el.textContent=''; el.style.display='none'; } }
+      async function api(path, opts){
+        var base = (window.GLOBAL_GO_CONFIG && window.GLOBAL_GO_CONFIG.API_BASE) || localStorage.getItem('gg_api_base') || (location.protocol==='file:'?'http://localhost:4000':(location.protocol + '//' + location.hostname + ':4000'));
+        var token = localStorage.getItem('gg_token');
+        var headers = Object.assign({ 'Content-Type':'application/json' }, (opts&&opts.headers)||{});
+        if(token) headers['Authorization'] = 'Bearer ' + token;
+        var res = await fetch(base + path, Object.assign({}, opts, { headers }));
+        var data = await res.json().catch(function(){ return {}; });
+        if(!res.ok) throw new Error(data.error||('HTTP '+res.status));
+        return data;
+      }
+      var form = document.getElementById('kycForm');
+      // Localize placeholder after i18n is ready
+      document.addEventListener('DOMContentLoaded', function(){
+        try { var ph = (window.ggTranslate && window.ggTranslate('kyc_selfie_ph')) || 'Link to selfie image'; document.getElementById('kycSelfie').placeholder = ph; } catch(_){}
+      });
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        setError('kycError','');
+        var payload = {
+          name: document.getElementById('kycName').value.trim(),
+          dob: document.getElementById('kycDob').value,
+          aadhar: document.getElementById('kycAadhar').value.replace(/\s/g,''),
+          pan: document.getElementById('kycPan').value.trim().toUpperCase(),
+          address: document.getElementById('kycAddress').value.trim(),
+          phone: document.getElementById('kycPhone').value.trim(),
+          selfieUrl: document.getElementById('kycSelfie').value.trim()
+        };
+        if(!/^\d{12}$/.test(payload.aadhar)) return setError('kycError',(window.ggTranslate&&window.ggTranslate('kyc_err_aadhar'))||'Enter valid 12-digit Aadhar');
+        if(!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(payload.pan)) return setError('kycError',(window.ggTranslate&&window.ggTranslate('kyc_err_pan'))||'Enter valid PAN');
+        api('/users/kyc', { method:'POST', body: JSON.stringify(payload) })
+          .then(function(){ alert((window.ggTranslate&&window.ggTranslate('kyc_success'))||'KYC submitted for verification. You will be notified on approval.'); location.href='./dashboard.html'; })
+          .catch(function(err){ setError('kycError', err.message); });
+      });
+    })();
+  </script>
+</body>
+</html>

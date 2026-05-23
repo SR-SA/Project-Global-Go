@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Analytics - Global Go</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .analytics-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .analytics-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .analytics-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .analytics-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-card {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        
+        .insights-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .insights-list li {
+            padding: 10px;
+            margin: 8px 0;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+        
+        .primary-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .secondary-btn {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+        
+        .warning-btn {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .real-time-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .merchant-network {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .conversion-tracker {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .risk-alert {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="analytics-container">
+        <div class="analytics-header">
+            <h1>🏢 Business Analytics Dashboard</h1>
+            <p>Real-time insights for crypto-integrated commerce</p>
+            <div class="real-time-indicator"></div>
+            <span>Live Data Stream Active</span>
+        </div>
+
+        <!-- Key Metrics Row -->
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <h3>📊 Revenue Metrics</h3>
+                <div class="metric-card">
+                    <div class="metric-value" id="totalRevenue">₹2,45,680</div>
+                    <div class="metric-label">Total Revenue (30 days)</div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="text-align: center; padding: 15px; background: rgba(102, 126, 234, 0.1); border-radius: 10px;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;">0.0657</div>
+                        <div style="font-size: 0.8rem;">BTC Equivalent</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 10px;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #10b981;">+24.5%</div>
+                        <div style="font-size: 0.8rem;">Growth Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>🎯 Transaction Analytics</h3>
+                <div class="chart-container">
+                    <canvas id="transactionChart"></canvas>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                    <div style="text-align: center;">
+                        <div style="font-weight: bold; color: #667eea;">1,247</div>
+                        <div style="font-size: 0.8rem;">Total Transactions</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-weight: bold; color: #f97316;">₹1,968</div>
+                        <div style="font-size: 0.8rem;">Avg. Transaction</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>🌐 Merchant Network</h3>
+                <div class="merchant-network">
+                    <h4>🏪 Active Merchants: 8,547</h4>
+                    <div style="margin: 15px 0;">
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>Crypto-Accepting</span>
+                            <span style="font-weight: bold; color: #f97316;">2,156 (25.2%)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>Rewards Partners</span>
+                            <span style="font-weight: bold; color: #10b981;">6,891 (80.6%)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>Premium Tier</span>
+                            <span style="font-weight: bold; color: #8b5cf6;">1,245 (14.6%)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn primary-btn" onclick="showMerchantMap()">View Map</button>
+                    <button class="action-btn secondary-btn" onclick="exportMerchantData()">Export Data</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Analytics Row -->
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <h3>💱 Currency Conversion Insights</h3>
+                <div class="conversion-tracker">
+                    <h4>Real-time Conversion Rates</h4>
+                    <div id="conversionRates">
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>BTC/INR</span>
+                            <span style="font-weight: bold; color: #f97316;">₹37,42,500</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>BTC/USD</span>
+                            <span style="font-weight: bold; color: #3b82f6;">$45,000</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>BTC/EUR</span>
+                            <span style="font-weight: bold; color: #8b5cf6;">€41,500</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="conversionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>🎁 Rewards & Loyalty</h3>
+                <div style="background: rgba(251, 191, 36, 0.1); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+                    <h4>💰 Rewards Distributed</h4>
+                    <div style="font-size: 2rem; font-weight: bold; color: #f59e0b; text-align: center;">24,567 Points</div>
+                    <div style="text-align: center; color: #6b7280;">Worth ₹2,456.70</div>
+                </div>
+                <ul class="insights-list">
+                    <li>🏆 Top reward earner: Coffee House (+1,247 pts)</li>
+                    <li>📈 25% increase in loyalty engagement</li>
+                    <li>🎯 Average redemption rate: 78.3%</li>
+                    <li>⭐ Customer satisfaction: 4.8/5</li>
+                </ul>
+            </div>
+
+            <div class="analytics-card">
+                <h3>⚠️ Risk Management</h3>
+                <div class="risk-alert">
+                    <h4>🛡️ Security Status: SECURE</h4>
+                    <div style="margin: 15px 0;">
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>Fraud Detection</span>
+                            <span style="font-weight: bold; color: #10b981;">Active</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>Compliance Score</span>
+                            <span style="font-weight: bold; color: #10b981;">98.7%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>Risk Level</span>
+                            <span style="font-weight: bold; color: #f59e0b;">Low</span>
+                        </div>
+                    </div>
+                </div>
+                <ul class="insights-list">
+                    <li>✅ All transactions verified</li>
+                    <li>🔒 Zero security incidents (30 days)</li>
+                    <li>📋 Regulatory compliance maintained</li>
+                    <li>🌍 Multi-jurisdiction support active</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Business Optimization Row -->
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <h3>🚀 Business Optimization</h3>
+                <div style="background: rgba(102, 126, 234, 0.1); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+                    <h4>💡 AI-Powered Insights</h4>
+                    <ul class="insights-list">
+                        <li>📊 Peak transaction hours: 2-4 PM, 7-9 PM</li>
+                        <li>💰 Crypto payments show 15% higher margins</li>
+                        <li>🎯 Recommended: Target millennials for crypto adoption</li>
+                        <li>📈 Projected growth: 34% increase in Q4</li>
+                        <li>🌟 Customer lifetime value up 28%</li>
+                    </ul>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn primary-btn" onclick="generateReport()">Generate Report</button>
+                    <button class="action-btn warning-btn" onclick="scheduleOptimization()">Optimize Now</button>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>📱 Mobile Banking Performance</h3>
+                <div class="chart-container">
+                    <canvas id="mobileChart"></canvas>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div style="text-align: center; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 10px;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #10b981;">89.3%</div>
+                        <div style="font-size: 0.8rem;">Success Rate</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: rgba(59, 130, 246, 0.1); border-radius: 10px;">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;">2.1s</div>
+                        <div style="font-size: 0.8rem;">Avg Response</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>🌍 Global Reach</h3>
+                <div style="background: rgba(16, 185, 129, 0.1); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+                    <h4>🗺️ Geographic Distribution</h4>
+                    <div style="margin: 15px 0;">
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>🇮🇳 India</span>
+                            <span style="font-weight: bold;">67.2%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>🇺🇸 United States</span>
+                            <span style="font-weight: bold;">12.8%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>🇪🇺 Europe</span>
+                            <span style="font-weight: bold;">8.5%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                            <span>🌏 Others</span>
+                            <span style="font-weight: bold;">11.5%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn secondary-btn" onclick="expandMarkets()">Expand Markets</button>
+                    <button class="action-btn primary-btn" onclick="viewGlobalMap()">Global Map</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Center -->
+        <div class="analytics-card" style="margin-top: 30px;">
+            <h3>⚡ Quick Actions</h3>
+            <div class="action-buttons">
+                <button class="action-btn primary-btn" onclick="exportAllData()">📊 Export All Data</button>
+                <button class="action-btn secondary-btn" onclick="scheduleReport()">📅 Schedule Report</button>
+                <button class="action-btn warning-btn" onclick="alertsConfig()">🔔 Configure Alerts</button>
+                <button class="action-btn primary-btn" onclick="backupData()">💾 Backup Data</button>
+                <button class="action-btn secondary-btn" onclick="shareInsights()">📤 Share Insights</button>
+                <button class="action-btn warning-btn" onclick="optimizePerformance()">🚀 Optimize Performance</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/business-analytics.js"></script>
+  <script src="./js/rosie-advanced-ai.js"></script>
+  <script src="./js/rosie-enhanced-widget.js"></script>
+</body>
+</html>

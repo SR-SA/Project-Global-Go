@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Citizen Banking - GLOBAL GO</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="GLOBAL GO" class="logo">
+                <span class="logo-text">GLOBAL GO</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="regulatory-intelligence.html" class="nav-link">Regulatory Intel</a>
+                <a href="travel-score.html" class="nav-link">Travel Score</a>
+                <a href="crypto-vault.html" class="nav-link">Crypto Vault</a>
+                <a href="rewards.html" class="nav-link">BitRewards</a>
+                <a href="global-citizen.html" class="nav-link active">Global Citizen</a>
+                <a href="ai-assistant.html" class="nav-link">AI Assistant</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Global Citizen Banking</span>
+                    <br>Virtual Financial Services
+                </h1>
+                <p class="hero-subtitle">
+                    Access borderless banking, multi-currency accounts, and global financial services powered by blockchain technology
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Countries Supported</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Currencies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Global Access</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Overview -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Global Banking Dashboard</h2>
+                <p>Manage your multi-currency accounts and global financial services</p>
+            </div>
+
+            <div class="banking-grid">
+                <!-- Account Balance Card -->
+                <div class="banking-card">
+                    <div class="card-header">
+                        <h3>💰 Account Balance</h3>
+                        <button class="refresh-btn" onclick="refreshBalances()">🔄</button>
+                    </div>
+                    <div class="balance-display">
+                        <div class="primary-balance">
+                            <span class="currency">USD</span>
+                            <span class="amount" id="primaryBalance">$12,847.50</span>
+                        </div>
+                        <div class="secondary-balances" id="secondaryBalances">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="balance-actions">
+                        <button class="action-btn primary" onclick="showDepositModal()">Deposit</button>
+                        <button class="action-btn secondary" onclick="showWithdrawModal()">Withdraw</button>
+                        <button class="action-btn tertiary" onclick="showExchangeModal()">Exchange</button>
+                    </div>
+                </div>
+
+                <!-- Virtual Cards -->
+                <div class="banking-card">
+                    <div class="card-header">
+                        <h3>💳 Virtual Cards</h3>
+                        <button class="add-btn" onclick="createVirtualCard()">+ New Card</button>
+                    </div>
+                    <div class="virtual-cards" id="virtualCards">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Mobile Banking & UPI -->
+                <div class="banking-card">
+                    <div class="card-header">
+                        <h3>📱 Mobile Banking & UPI</h3>
+                        <button class="upi-btn" onclick="showUPIModal()">Quick Pay</button>
+                    </div>
+                    <div class="mobile-banking-grid">
+                        <div class="payment-method">
+                            <div class="payment-icon">🇮🇳</div>
+                            <div class="payment-info">
+                                <h4>UPI Payments</h4>
+                                <p>Instant transfers via UPI ID</p>
+                                <span class="payment-status active">Active</span>
+                            </div>
+                        </div>
+                        <div class="payment-method">
+                            <div class="payment-icon">💳</div>
+                            <div class="payment-info">
+                                <h4>Digital Wallets</h4>
+                                <p>PayPal, Google Pay, Apple Pay</p>
+                                <span class="payment-status active">Connected</span>
+                            </div>
+                        </div>
+                        <div class="payment-method">
+                            <div class="payment-icon">🏦</div>
+                            <div class="payment-info">
+                                <h4>NEFT/RTGS</h4>
+                                <p>Traditional bank transfers</p>
+                                <span class="payment-status active">Available</span>
+                            </div>
+                        </div>
+                        <div class="payment-method">
+                            <div class="payment-icon">⚡</div>
+                            <div class="payment-info">
+                                <h4>IMPS</h4>
+                                <p>Immediate payment service</p>
+                                <span class="payment-status active">24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="upi-quick-actions">
+                        <button class="quick-action-btn" onclick="scanQR()">📱 Scan QR</button>
+                        <button class="quick-action-btn" onclick="payByUPI()">💸 Pay by UPI</button>
+                        <button class="quick-action-btn" onclick="requestMoney()">💰 Request Money</button>
+                        <button class="quick-action-btn" onclick="billPayments()">🧾 Bill Pay</button>
+                    </div>
+                </div>
+
+                <!-- Global Transfers -->
+                <div class="banking-card">
+                    <div class="card-header">
+                        <h3>🌍 Global Transfers</h3>
+                        <button class="transfer-btn" onclick="showTransferModal()">Send Money</button>
+                    </div>
+                    <div class="transfer-rates" id="transferRates">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Investment Portfolio -->
+                <div class="banking-card">
+                    <div class="card-header">
+                        <h3>📈 Investment Portfolio</h3>
+                        <span class="portfolio-return">+12.4% YTD</span>
+                    </div>
+                    <div class="portfolio-chart">
+                        <canvas id="portfolioChart"></canvas>
+                    </div>
+                    <div class="portfolio-actions">
+                        <button class="action-btn primary" onclick="showInvestModal()">Invest</button>
+                        <button class="action-btn secondary" onclick="showPortfolioDetails()">Details</button>
+                    </div>
+                </div>
+
+                <!-- Savings Goals -->
+                <div class="banking-card">
+                    <div class="card-header">
+                        <h3>🎯 Savings Goals</h3>
+                        <button class="add-btn" onclick="createSavingsGoal()">+ New Goal</button>
+                    </div>
+                    <div class="savings-goals" id="savingsGoals">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="banking-card full-width">
+                    <div class="card-header">
+                        <h3>📋 Recent Transactions</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="filterTransactions('all')">All</button>
+                            <button class="filter-btn" onclick="filterTransactions('deposits')">Deposits</button>
+                            <button class="filter-btn" onclick="filterTransactions('withdrawals')">Withdrawals</button>
+                            <button class="filter-btn" onclick="filterTransactions('transfers')">Transfers</button>
+                        </div>
+                    </div>
+                    <div class="transaction-list" id="transactionList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Services -->
+    <section class="section bg-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2>Global Financial Services</h2>
+                <p>Access premium financial products worldwide</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Mobile Banking Suite</h3>
+                    <p>Complete mobile banking with UPI, digital wallets, and crypto integration</p>
+                    <ul class="service-features">
+                        <li>UPI & IMPS payments</li>
+                        <li>Digital wallet integration</li>
+                        <li>QR code payments</li>
+                        <li>Bill payments & recharges</li>
+                        <li>Crypto-to-fiat conversion</li>
+                        <li>Multi-currency support</li>
+                    </ul>
+                    <button class="service-btn" onclick="showMobileBankingDemo()">Try Demo</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏦</div>
+                    <h3>Digital Banking</h3>
+                    <p>Full-featured banking with global reach and local compliance</p>
+                    <ul class="service-features">
+                        <li>Multi-currency accounts</li>
+                        <li>Real-time exchange rates</li>
+                        <li>Global ATM access</li>
+                        <li>NEFT/RTGS transfers</li>
+                    </ul>
+                    <button class="service-btn">Learn More</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Wealth Management</h3>
+                    <p>Professional investment services and portfolio management</p>
+                    <ul class="service-features">
+                        <li>Robo-advisor platform</li>
+                        <li>Crypto investments</li>
+                        <li>ESG portfolios</li>
+                        <li>Tax optimization</li>
+                    </ul>
+                    <button class="service-btn">Get Started</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Global Lending</h3>
+                    <p>Flexible lending solutions for international citizens</p>
+                    <ul class="service-features">
+                        <li>Personal loans</li>
+                        <li>Property financing</li>
+                        <li>Business credit</li>
+                        <li>Crypto collateral</li>
+                    </ul>
+                    <button class="service-btn">Apply Now</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Insurance Hub</h3>
+                    <p>Comprehensive insurance coverage for global lifestyles</p>
+                    <ul class="service-features">
+                        <li>Travel insurance</li>
+                        <li>Health coverage</li>
+                        <li>Crypto protection</li>
+                        <li>Life insurance</li>
+                    </ul>
+                    <button class="service-btn">Get Quote</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Deposit Funds</h3>
+                <span class="close" onclick="closeModal('depositModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="deposit-methods">
+                    <div class="method-card" onclick="selectDepositMethod('bank')">
+                        <div class="method-icon">🏦</div>
+                        <h4>Bank Transfer</h4>
+                        <p>Wire transfer from your bank account</p>
+                    </div>
+                    <div class="method-card" onclick="selectDepositMethod('crypto')">
+                        <div class="method-icon">₿</div>
+                        <h4>Crypto Deposit</h4>
+                        <p>Deposit Bitcoin or other cryptocurrencies</p>
+                    </div>
+                    <div class="method-card" onclick="selectDepositMethod('card')">
+                        <div class="method-icon">💳</div>
+                        <h4>Debit Card</h4>
+                        <p>Instant deposit with your debit card</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="transferModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Global Money Transfer</h3>
+                <span class="close" onclick="closeModal('transferModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form class="transfer-form">
+                    <div class="form-group">
+                        <label>Send Amount</label>
+                        <div class="amount-input">
+                            <input type="number" id="sendAmount" placeholder="0.00">
+                            <select id="sendCurrency">
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                                <option value="BTC">BTC</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Gets</label>
+                        <div class="amount-input">
+                            <input type="number" id="receiveAmount" readonly>
+                            <select id="receiveCurrency">
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                                <option value="JPY">JPY</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Details</label>
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="text" placeholder="Bank Account / Wallet Address" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Transfer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.svg" alt="GLOBAL GO">
+                        <span>GLOBAL GO</span>
+                    </div>
+                    <p>Empowering global citizens with borderless financial freedom through blockchain technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Banking Services</h4>
+                    <ul>
+                        <li><a href="#">Multi-Currency Accounts</a></li>
+                        <li><a href="#">Global Transfers</a></li>
+                        <li><a href="#">Virtual Cards</a></li>
+                        <li><a href="#">Investment Platform</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Telegram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GLOBAL GO. All rights reserved. | Licensed Financial Institution</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/global-citizen.js"></script>
+    <script src="js/rosie-widget.js"></script>
+  <script src="./js/rosie-advanced-ai.js"></script>
+  <script src="./js/rosie-enhanced-widget.js"></script>
+</body>
+</html>

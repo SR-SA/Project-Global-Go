@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script src="./js/config.js"></script>
+<script src="./js/app.js"></script>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>...</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/auth-guard.js"></script> <!-- ADD THIS LINE -->
+  <!-- Other head elements... -->
+</head>
+<script src="./js/auth-guard.js"></script>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <picture>
+          <source srcset="./assets/company-logo.png" type="image/png" />
+          <img src="./assets/logo.svg" alt="GLOBAL GO" class="brand-logo" height="34" />
+        </picture>
+        <span>GLOBAL GO</span>
+      </a>
+      <nav class="links">
+        <a href="./dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="./pricing.html" data-i18n="nav_pricing">Pricing</a>
+        <a href="./contact.html" data-i18n="nav_contact">Contact</a>
+        <a href="./admin.html" data-i18n="nav_admin">Admin</a>
+        <a href="./ai-assistant.html">Rosie - AI Assistant</a>
+        <a href="./login.html" class="btn-outline" id="logoutBtn">Logout</a>
+        <select id="langSelect" class="btn-outline" style="padding:8px 10px;">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="bn">বাংলা</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 40px 0;">
+    <h1 data-i18n="admin_h1_anchors">Anchors</h1>
+    <div class="card">
+      <table class="table" id="anchorTable">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>User</th>
+            <th>Kind</th>
+            <th>Hash</th>
+            <th>Tx</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div style="height:18px"></div>
+    <h1 data-i18n="admin_h1_users">Users</h1>
+    <div class="card">
+      <table class="table" id="usersTable">
+        <thead><tr><th>Created</th><th>Name</th><th>Email</th><th>Phone</th><th>Plan</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand">
+        <picture>
+          <source srcset="./assets/company-logo.png" type="image/png" />
+          <source srcset="./assets/company-logo.jpg" type="image/jpeg" />
+          <img src="./assets/logo.svg" alt="GLOBAL GO" class="brand-logo" height="28" />
+        </picture>
+        <span>GLOBAL GO</span>
+      </div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+    <div class="container row" style="margin-top:10px; gap:16px; flex-wrap:wrap;">
+      <div class="muted" style="flex:1 1 200px;">© 2025 GLOBAL GO. All rights reserved.</div>
+      <nav class="links" style="gap:12px;">
+        <a href="./pricing.html">Pricing & Markups</a>
+        <a href="./kyc.html">KYC Policy</a>
+        <a href="./contact.html">Support</a>
+        <a href="./index.html#terms">Terms</a>
+        <a href="./index.html#privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    (function(){
+      try {
+        var user = JSON.parse(localStorage.getItem('gg_user')||'null');
+        var admins = (localStorage.getItem('gg_admin_emails')||'').toLowerCase();
+        var isAdmin = user && user.email && (admins.split(',').map(function(s){return s.trim();}).filter(Boolean).includes(user.email.toLowerCase()));
+        if(!isAdmin){ window.location.replace('./dashboard.html'); return; }
+      } catch(_) { window.location.replace('./dashboard.html'); return; }
+    })();
+  </script>
+</body>
+</html>
+
+

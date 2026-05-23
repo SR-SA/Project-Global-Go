@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/trust-tech-theme.css" />
+  <link rel="stylesheet" href="./css/bento-dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./js/config.js"></script>
+  
+  <!-- Marketing Enhancement Scripts -->
+  <script src="./js/smart-dashboard.js"></script>
+  <script src="./js/emotion-centric-ux.js"></script>
+  <script src="./js/trust-transparency-hub.js"></script>
+  <script src="./js/conversion-funnel.js"></script>
+  <script src="./js/seo-content-ecosystem.js"></script>
+  
+  <style>
+    body { visibility: hidden; }
+    body.authenticated { visibility: visible; }
+  </style>
+</head>
+<body>
+  <header class="header"></header>
+
+  <main class="dashboard-container">
+    <!-- Trust-Tech Dashboard Header -->
+    <div class="dashboard-header narrative-section">
+      <h1>Your Financial Command Center</h1>
+      <div class="narrative-plane">✈️</div>
+      <div class="narrative-card"></div>
+      <div class="quick-actions">
+        <button class="btn-innovation hold-to-confirm" data-action="balance" onclick="showBalanceModal()">🔐 View Balance</button>
+        <button class="btn-trust" onclick="window.open('https://www.makemytrip.com', '_blank')">✈️ Book Flight</button>
+        <button class="btn-gold" onclick="window.open('https://www.booking.com', '_blank')">🏨 Book Hotel</button>
+      </div>
+    </div>
+
+    <!-- Trust-Tech Bento Dashboard -->
+    <div class="dashboard-content">
+      <!-- Bento grid will be created by JavaScript -->
+    </div>
+
+
+
+
+  </main>
+
+  <!-- Trust-Tech Balance Modal -->
+  <div id="balanceModal" class="modal" style="display: none;">
+    <div class="modal-content glass-modal">
+      <div class="modal-header">
+        <h3>🔐 Secure Balance Verification</h3>
+        <button class="modal-close" onclick="closeBalanceModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="verification-method">
+          <h4>Choose Verification Method:</h4>
+          <div class="verification-buttons">
+            <button class="btn-trust" onclick="verifyWithMPIN()">🔢 Enter MPIN</button>
+            <button class="btn-innovation" onclick="verifyWithOTP()">📱 Send OTP</button>
+          </div>
+        </div>
+        
+        <div id="mpinSection" class="verification-section" style="display: none;">
+          <h4>Enter your 4-digit MPIN:</h4>
+          <div class="pin-inputs">
+            <input type="password" maxlength="1" class="pin-input" />
+            <input type="password" maxlength="1" class="pin-input" />
+            <input type="password" maxlength="1" class="pin-input" />
+            <input type="password" maxlength="1" class="pin-input" />
+          </div>
+          <button class="btn-gold hold-to-confirm" data-action="verify" onclick="verifyMPIN()">Hold to Verify</button>
+        </div>
+        
+        <div id="otpSection" class="verification-section" style="display: none;">
+          <h4>Enter OTP sent to your registered mobile:</h4>
+          <div class="otp-inputs">
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+          </div>
+          <button class="btn-gold hold-to-confirm" data-action="verify-otp" onclick="verifyOTP()">Hold to Verify OTP</button>
+          <button class="btn-trust" onclick="resendOTP()">Resend OTP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand">
+        <img src="./assets/company-logo.png" alt="GLOBAL GO" class="brand-logo" height="28" />
+        <span>GLOBAL GO</span>
+      </div>
+      <div class="address">Secured by Blockchain Technology</div>
+    </div>
+  </footer>
+
+  <script src="./js/dashboard-auth.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/page-transitions.js"></script>
+  <script src="./js/performance.js"></script>
+  <script src="./js/rosie-widget.js"></script>
+  <script src="./js/rosie-advanced-ai.js"></script>
+  <script src="./js/rosie-enhanced-widget.js"></script>
+  <script src="./js/trust-tech-animations.js"></script>
+  
+  <!-- Next-Generation Features -->
+  <script src="./js/ai-personalization-engine.js"></script>
+  <script src="./js/voice-navigation-system.js"></script>
+  <script src="./js/biometric-auth.js"></script>
+  <script src="./js/realtime-websocket.js"></script>
+  
+  <!-- AI-Powered Features -->
+  <script src="./js/ai-config.js"></script>
+  <script src="./js/ai-services.js"></script>
+  <script src="./js/rosie-multilingual.js"></script>
+  <script src="./js/voice-banking.js"></script>
+  <script src="./js/finance-coach.js"></script>
+  <script src="./js/fraud-monitoring.js"></script>
+  <script src="./js/robo-advisor.js"></script>
+  <script src="./js/gamification-engine.js"></script>
+  <script src="./js/tax-optimizer.js"></script>
+  <script src="./js/visual-insights.js"></script>
+  <script src="./js/offer-engine.js"></script>
+  <script src="./js/sentiment-chat.js"></script>
+  <script src="./js/ai-education.js"></script>
+  <script src="./js/travel-concierge.js"></script>
+  <script src="./js/wealth-simulator.js"></script>
+  
+  <!-- Connection Status Indicator -->
+  <div id="connection-status" class="connection-status">🟡 Connecting...</div>
+</body>
+</html>

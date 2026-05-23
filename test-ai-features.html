@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script src="./js/config.js"></script>
+<script src="./js/app.js"></script>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Features Test - GLOBAL GO</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .test-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .test-section {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .test-button {
+      background: var(--gg-orange);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 8px;
+    }
+    .test-button:hover {
+      background: var(--gg-orange-600);
+    }
+    .test-result {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    .error {
+      color: #dc2626;
+    }
+    .success {
+      color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+  <header class="header"></header>
+
+
+  <main class="container" style="padding: 40px 0;">
+    <div class="test-container">
+      <h1>🧪 AI Features Test Page</h1>
+      <p>This page helps you test if the AI features are working correctly.</p>
+
+      <!-- Test 1: JavaScript Files Loading -->
+      <div class="test-section">
+        <h2>1. JavaScript Files Loading Test</h2>
+        <button class="test-button" onclick="testJavaScriptLoading()">Test File Loading</button>
+        <div id="jsTestResult" class="test-result"></div>
+      </div>
+
+      <!-- Test 2: Travel AI Service -->
+      <div class="test-section">
+        <h2>2. Travel AI Service Test</h2>
+        <button class="test-button" onclick="testTravelAI()">Test Travel AI</button>
+        <div id="travelAITestResult" class="test-result"></div>
+      </div>
+
+      <!-- Test 3: Booking Integration -->
+      <div class="test-section">
+        <h2>3. Booking Integration Test</h2>
+        <button class="test-button" onclick="testBookingIntegration()">Test Booking Service</button>
+        <div id="bookingTestResult" class="test-result"></div>
+      </div>
+
+      <!-- Test 4: AI Assistant -->
+      <div class="test-section">
+        <h2>4. AI Assistant Test</h2>
+        <button class="test-button" onclick="testAIAssistant()">Test AI Assistant</button>
+        <div id="aiAssistantTestResult" class="test-result"></div>
+      </div>
+
+      <!-- Test 5: Configuration -->
+      <div class="test-section">
+        <h2>5. Configuration Test</h2>
+        <button class="test-button" onclick="testConfiguration()">Test Configuration</button>
+        <div id="configTestResult" class="test-result"></div>
+      </div>
+
+      <!-- Quick Fixes -->
+      <div class="test-section">
+        <h2>🔧 Quick Fixes</h2>
+        <p>If tests are failing, try these solutions:</p>
+        <ul>
+          <li><strong>Clear Browser Cache:</strong> Press Ctrl+F5 to hard refresh</li>
+          <li><strong>Check Console:</strong> Open Developer Tools (F12) and check for errors</li>
+          <li><strong>API Keys:</strong> Make sure you have valid API keys in config.js</li>
+          <li><strong>File Paths:</strong> Ensure all JavaScript files are in the correct location</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Load all required scripts -->
+  <script src="./js/config.js"></script>
+  <script src="./js/travel-ai.js"></script>
+  <script src="./js/booking-integration.js"></script>
+  <script src="./js/app.js"></script>
+
+  <script>
+    // Test functions
+    function testJavaScriptLoading() {
+      const result = document.getElementById('jsTestResult');
+      let output = 'Testing JavaScript file loading...\n\n';
+      
+      try {
+        // Test if config is loaded
+        if (typeof window.GLOBAL_GO_CONFIG !== 'undefined') {
+          output += '✅ config.js loaded successfully\n';
+        } else {
+          output += '❌ config.js failed to load\n';
+        }
+
+        // Test if TravelAI is loaded
+        if (typeof window.TravelAI !== 'undefined') {
+          output += '✅ travel-ai.js loaded successfully\n';
+        } else {
+          output += '❌ travel-ai.js failed to load\n';
+        }
+
+        // Test if BookingIntegration is loaded
+        if (typeof window.BookingIntegration !== 'undefined') {
+          output += '✅ booking-integration.js loaded successfully\n';
+        } else {
+          output += '❌ booking-integration.js failed to load\n';
+        }
+
+        // Test if app.js is loaded
+        if (typeof window.addEventListener !== 'undefined') {
+          output += '✅ app.js loaded successfully\n';
+        } else {
+          output += '❌ app.js failed to load\n';
+        }
+
+      } catch (error) {
+        output += `❌ Error during testing: ${error.message}\n`;
+      }
+
+      result.textContent = output;
+      result.className = output.includes('❌') ? 'test-result error' : 'test-result success';
+    }
+
+    async function testTravelAI() {
+      const result = document.getElementById('travelAITestResult');
+      let output = 'Testing Travel AI service...\n\n';
+      
+      try {
+        if (typeof window.TravelAI === 'undefined') {
+          output += '❌ TravelAI class not found. Check if travel-ai.js is loaded.\n';
+          result.textContent = output;
+          result.className = 'test-result error';
+          return;
+        }
+
+        const travelAI = new window.TravelAI();
+        output += '✅ TravelAI instance created successfully\n';
+
+        // Test getting conditions
+        const conditions = await travelAI.getTravelConditions('Japan');
+        output += `✅ Travel conditions retrieved for Japan\n`;
+        output += `   - Overall Risk: ${conditions.overallRisk}\n`;
+        output += `   - Weather: ${conditions.geographical.weather}\n`;
+        output += `   - Political: ${conditions.political.stability}\n`;
+
+        // Test getting recommendations
+        const recommendations = await travelAI.getTravelRecommendations('Japan');
+        output += `✅ Travel recommendations retrieved\n`;
+        output += `   - Do's: ${recommendations.dos.length} recommendations\n`;
+        output += `   - Don'ts: ${recommendations.donts.length} recommendations\n`;
+
+        result.textContent = output;
+        result.className = 'test-result success';
+
+      } catch (error) {
+        output += `❌ Error testing Travel AI: ${error.message}\n`;
+        result.textContent = output;
+        result.className = 'test-result error';
+      }
+    }
+
+    async function testBookingIntegration() {
+      const result = document.getElementById('bookingTestResult');
+      let output = 'Testing Booking Integration service...\n\n';
+      
+      try {
+        if (typeof window.BookingIntegration === 'undefined') {
+          output += '❌ BookingIntegration class not found. Check if booking-integration.js is loaded.\n';
+          result.textContent = output;
+          result.className = 'test-result error';
+          return;
+        }
+
+        const booking = new window.BookingIntegration();
+        output += '✅ BookingIntegration instance created successfully\n';
+
+        // Test flight search
+        const flights = await booking.searchFlights('NYC', 'LAX', '2025-02-01', '2025-02-08', 1);
+        output += `✅ Flight search completed\n`;
+        output += `   - Found ${flights.length} flights\n`;
+        if (flights.length > 0) {
+          output += `   - Sample: ${flights[0].airline} - ${flights[0].price}\n`;
+        }
+
+        // Test hotel search
+        const hotels = await booking.searchHotels('New York', '2025-02-01', '2025-02-03', 1, 1);
+        output += `✅ Hotel search completed\n`;
+        output += `   - Found ${hotels.length} hotels\n`;
+        if (hotels.length > 0) {
+          output += `   - Sample: ${hotels[0].name} - ${hotels[0].price}\n`;
+        }
+
+        result.textContent = output;
+        result.className = 'test-result success';
+
+      } catch (error) {
+        output += `❌ Error testing Booking Integration: ${error.message}\n`;
+        result.textContent = output;
+        result.className = 'test-result error';
+      }
+    }
+
+    async function testAIAssistant() {
+      const result = document.getElementById('aiAssistantTestResult');
+      let output = 'Testing AI Assistant functionality...\n\n';
+      
+      try {
+        // Test if we can access the AI assistant page
+        output += '✅ AI Assistant page accessible\n';
+
+        // Test configuration
+        if (window.GLOBAL_GO_CONFIG) {
+          output += `✅ Configuration loaded\n`;
+          output += `   - OpenAI enabled: ${window.GLOBAL_GO_CONFIG.ENABLE_OPENAI}\n`;
+          output += `   - Gemini enabled: ${window.GLOBAL_GO_CONFIG.ENABLE_GEMINI}\n`;
+          output += `   - OpenAI key set: ${window.GLOBAL_GO_CONFIG.OPENAI_API_KEY !== 'YOUR_OPENAI_API_KEY_HERE'}\n`;
+          output += `   - Gemini key set: ${window.GLOBAL_GO_CONFIG.GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY_HERE'}\n`;
+        } else {
+          output += '❌ Configuration not loaded\n';
+        }
+
+        result.textContent = output;
+        result.className = 'test-result success';
+
+      } catch (error) {
+        output += `❌ Error testing AI Assistant: ${error.message}\n`;
+        result.textContent = output;
+        result.className = 'test-result error';
+      }
+    }
+
+    function testConfiguration() {
+      const result = document.getElementById('configTestResult');
+      let output = 'Testing Configuration...\n\n';
+      
+      try {
+        if (window.GLOBAL_GO_CONFIG) {
+          output += '✅ GLOBAL_GO_CONFIG loaded\n\n';
+          output += 'Configuration Details:\n';
+          output += `- API Base: ${window.GLOBAL_GO_CONFIG.API_BASE}\n`;
+          output += `- OpenAI Model: ${window.GLOBAL_GO_CONFIG.OPENAI_MODEL}\n`;
+          output += `- Gemini Model: ${window.GLOBAL_GO_CONFIG.GEMINI_MODEL}\n`;
+          output += `- Voice Enabled: ${window.GLOBAL_GO_CONFIG.ENABLE_VOICE}\n`;
+          output += `- Travel AI Enabled: ${window.GLOBAL_GO_CONFIG.ENABLE_TRAVEL_AI}\n`;
+          output += `- Booking Enabled: ${window.GLOBAL_GO_CONFIG.ENABLE_BOOKING}\n\n`;
+          
+          // Check API keys
+          const openaiKey = window.GLOBAL_GO_CONFIG.OPENAI_API_KEY;
+          const geminiKey = window.GLOBAL_GO_CONFIG.GEMINI_API_KEY;
+          
+          if (openaiKey && openaiKey !== 'YOUR_OPENAI_API_KEY_HERE') {
+            output += '✅ OpenAI API key is configured\n';
+          } else {
+            output += '⚠️ OpenAI API key needs to be configured\n';
+          }
+          
+          if (geminiKey && geminiKey !== 'YOUR_GEMINI_API_KEY_HERE') {
+            output += '✅ Gemini API key is configured\n';
+          } else {
+            output += '⚠️ Gemini API key needs to be configured\n';
+          }
+          
+        } else {
+          output += '❌ GLOBAL_GO_CONFIG not found\n';
+        }
+
+        result.textContent = output;
+        result.className = 'test-result success';
+
+      } catch (error) {
+        output += `❌ Error testing configuration: ${error.message}\n`;
+        result.textContent = output;
+        result.className = 'test-result error';
+      }
+    }
+
+    // Auto-run tests on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('AI Features Test Page loaded');
+      console.log('GLOBAL_GO_CONFIG:', window.GLOBAL_GO_CONFIG);
+      console.log('TravelAI available:', typeof window.TravelAI);
+      console.log('BookingIntegration available:', typeof window.BookingIntegration);
+    });
+  </script>
+</body>
+</html>

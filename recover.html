@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<script src="./js/config.js"></script>
+<script src="./js/app.js"></script>
+
+<html lang="en">
+  <script src="./js/auth-guard1.js"></script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>...</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/auth-guard.js"></script> <!-- ADD THIS LINE -->
+  <!-- Other head elements... -->
+</head>
+
+<body>
+  <header class="header"></header>
+
+  <main class="container" style="padding:40px 0;">
+    <h1 data-i18n="recover_h1">Account recovery</h1>
+    <div class="form-card">
+      <h3>Reset password (via email + OTP)</h3>
+      <form id="resetForm" class="stack" novalidate>
+        <div class="field"><label>Email</label><input id="resetEmail" type="email" required /></div>
+        <div class="cta-row"><button type="button" id="sendResetOtp" class="btn-outline">Send OTP</button></div>
+        <div class="two-col">
+          <div class="field"><label>OTP code</label><input id="resetCode" maxlength="6" /></div>
+          <div class="field"><label>New password</label><input id="newPassword" type="password" minlength="8" /></div>
+        </div>
+        <div class="cta-row"><button type="submit" class="btn-primary">Reset password</button></div>
+        <div id="resetError" class="error" style="display:none"></div>
+      </form>
+    </div>
+
+    <div style="height:18px"></div>
+    <div class="form-card">
+      <h3>Recover username (via phone + OTP)</h3>
+      <form id="recoverForm" class="stack" novalidate>
+        <div class="field"><label>Phone</label><input id="recoverPhone" /></div>
+        <div class="cta-row"><button type="button" id="sendRecoverOtp" class="btn-outline">Send OTP</button></div>
+        <div class="two-col">
+          <div class="field"><label>OTP code</label><input id="recoverCode" maxlength="6" /></div>
+          <div class="field"><label>Result</label><input id="recoverResult" readonly /></div>
+        </div>
+        <div class="cta-row"><button type="submit" class="btn-primary">Recover</button></div>
+        <div id="recoverError" class="error" style="display:none"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand"><span class="logo"></span><span>GLOBAL GO</span></div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    (function(){
+      var API_BASE = (function(){ var s=localStorage.getItem('gg_api_base'); if(s) return s; return 'http://localhost:4000'; })();
+      function setErr(id,msg){ var el=document.getElementById(id); if(!el) return; if(msg){el.textContent=msg;el.style.display='block';} else {el.textContent='';el.style.display='none';} }
+      function post(path, body){ return fetch(API_BASE+path,{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}).then(r=>r.json().then(d=>({ok:r.ok,data:d}))).then(x=>{ if(!x.ok) throw new Error(x.data.error||'Error'); return x.data; }); }
+
+      document.getElementById('sendResetOtp').onclick = function(){
+        setErr('resetError','');
+        var email = document.getElementById('resetEmail').value.trim();
+        post('/auth/request-otp', { emailOrPhone: email, purpose: 'reset' }).then(function(resp){ alert('OTP sent (demo: '+resp.demoCode+')'); }).catch(function(e){ setErr('resetError', e.message); });
+      };
+      document.getElementById('resetForm').onsubmit = function(e){ e.preventDefault(); setErr('resetError',''); var email=document.getElementById('resetEmail').value.trim(); var code=document.getElementById('resetCode').value.trim(); var newPassword=document.getElementById('newPassword').value; post('/auth/reset-password',{ email, code, newPassword }).then(function(){ alert('Password reset. Please log in.'); location.href='./login.html'; }).catch(function(err){ setErr('resetError', err.message); }); };
+
+      document.getElementById('sendRecoverOtp').onclick = function(){ setErr('recoverError',''); var phone=document.getElementById('recoverPhone').value.trim(); post('/auth/request-otp',{ emailOrPhone: phone, purpose:'recover' }).then(function(resp){ alert('OTP sent (demo: '+resp.demoCode+')'); }).catch(function(e){ setErr('recoverError', e.message); }); };
+      document.getElementById('recoverForm').onsubmit = function(e){ e.preventDefault(); setErr('recoverError',''); var phone=document.getElementById('recoverPhone').value.trim(); var code=document.getElementById('recoverCode').value.trim(); post('/auth/recover-username',{ phone, code }).then(function(resp){ document.getElementById('recoverResult').value = resp.email; }).catch(function(err){ setErr('recoverError', err.message); }); };
+    })();
+  </script>
+</body>
+</html>
+
+

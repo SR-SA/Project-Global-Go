@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOBAL GO - A Card that Transforms Travel</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/trust-tech-theme.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1a237e" />
+  <style>
+    /* Modern Startup-Focused Home Page */
+    .hero {
+      background: linear-gradient(135deg, var(--trust-deep-indigo, #1a237e) 0%, var(--trust-midnight-blue, #0d1b69) 50%, var(--innovation-coral, #ff7f50) 100%);
+      color: white;
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(255, 127, 80, 0.15) 0%, transparent 50%);
+      animation: gradientShift 15s ease-in-out infinite;
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .hero-description {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      margin: 24px 0 32px;
+      color: #e2e8f0;
+      max-width: 500px;
+    }
+    
+    .startup-stats {
+      display: flex;
+      gap: 32px;
+      margin: 32px 0;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gg-orange);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    
+    .cta-section {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    
+    .btn-primary.large, .btn-outline.large {
+      padding: 16px 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    
+    .hero-visual {
+      position: relative;
+    }
+    
+    .card-showcase {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .primary-card {
+      width: 320px;
+      height: 200px;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+    
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px) rotateY(0deg); }
+      50% { transform: translateY(-10px) rotateY(5deg); }
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .card-logo {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .bitcoin-badge {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--gg-orange), #fb923c);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      animation: bitcoinPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes bitcoinPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    .card-chip {
+      width: 32px;
+      height: 24px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+    
+    .card-number {
+      font-family: 'Courier New', monospace;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      color: #e2e8f0;
+    }
+    
+    .card-holder {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+    
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+    
+    .floating-features {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+    }
+    
+    .feature-bubble {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      animation: bubbleFloat 4s ease-in-out infinite;
+    }
+    
+    .feature-bubble:nth-child(1) {
+      top: 20%;
+      right: -120px;
+    }
+    
+    .feature-bubble:nth-child(2) {
+      top: 50%;
+      right: -140px;
+    }
+    
+    .feature-bubble:nth-child(3) {
+      top: 80%;
+      right: -130px;
+    }
+    
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    .bubble-icon {
+      font-size: 1rem;
+    }
+    
+    .bitcoin-chip {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      position: relative;
+    }
+    
+    .bitcoin-logo {
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      font-size: 24px;
+      color: #f59e0b;
+      font-weight: bold;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+      background: linear-gradient(135deg, var(--gg-orange), #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .value-prop {
+      padding: 80px 0;
+      background: #f8fafc;
+    }
+    
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .comparison-card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .comparison-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+    
+    .comparison-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .comparison-card:hover::before {
+      left: 100%;
+    }
+    
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .badge {
+      background: linear-gradient(135deg, var(--gg-orange), #f59e0b);
+      color: white;
+    }
+    
+    .badge.traditional {
+      background: #6b7280;
+      color: white;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .feature-list li {
+      padding: 8px 0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .bitcoin-tech {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: white;
+    }
+    
+    .tech-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    
+    .tech-description {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin: 24px 0;
+    }
+    
+    .tech-features {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    .tech-feature {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    
+    .tech-icon {
+      font-size: 24px;
+      width: 48px;
+      height: 48px;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .blockchain-animation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      perspective: 1000px;
+    }
+    
+    .block {
+      width: 80px;
+      height: 60px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease;
+    }
+    
+    .block::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+      border-radius: 8px;
+    }
+    
+    .block:hover {
+      transform: rotateY(15deg) rotateX(10deg);
+    }
+    
+    .block.active {
+      animation: blockPulse 2s ease-in-out infinite, blockRotate 4s linear infinite;
+    }
+    
+    @keyframes blockPulse {
+      0%, 100% { transform: scale(1) rotateY(0deg); }
+      50% { transform: scale(1.1) rotateY(10deg); }
+    }
+    
+    @keyframes blockRotate {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+    
+    .chain {
+      width: 24px;
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b, #fb923c, #f59e0b);
+      border-radius: 2px;
+      position: relative;
+      animation: chainFlow 2s ease-in-out infinite;
+    }
+    
+    .chain::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      border-radius: 2px;
+      animation: chainGlow 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes chainFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    @keyframes chainGlow {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    .features {
+      padding: 80px 0;
+    }
+    
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+      transition: transform 0.3s ease;
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+    
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    
+    .stats {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--gg-orange), #f59e0b);
+      color: white;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+    
+    .stat {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .stat:hover {
+      transform: scale(1.05);
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(45deg, #ffffff, #f0f9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: numberGlow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes numberGlow {
+      0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+      100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    
+    .cta-section {
+      padding: 80px 0;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+    
+    .cta-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+    
+    .cta-content p {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+    
+    .btn-primary.large,
+    .btn-outline.large {
+      padding: 16px 32px;
+      font-size: 1.1rem;
+    }
+    
+    /* Enhanced Feature Cards */
+    .feature.feature-card {
+      background: white;
+      border: 1px solid #f1f5f9;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feature.feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gg-orange), #fb923c);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .feature.feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .feature.feature-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Mission Section */
+    .mission {
+      padding: 80px 0;
+      background: #f8fafc;
+    }
+    
+    .mission-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .mission h2 {
+      font-size: 2.5rem;
+      color: #1e293b;
+      margin-bottom: 24px;
+    }
+    
+    .mission-description {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #475569;
+      margin-bottom: 48px;
+    }
+    
+    .mission-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+    
+    .pillar {
+      background: white;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .pillar:hover {
+      transform: translateY(-8px);
+    }
+    
+    .pillar-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    
+    .pillar h3 {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+    
+    .pillar p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+    
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .comparison-card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .comparison-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+    
+    .comparison-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .comparison-card:hover::before {
+      left: 100%;
+    }
+    
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .badge {
+      background: linear-gradient(135deg, var(--gg-orange), #f59e0b);
+      color: white;
+    }
+    
+    .badge.traditional {
+      background: #6b7280;
+      color: white;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .feature-list li {
+      padding: 8px 0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .bitcoin-tech {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: white;
+    }
+    
+    .tech-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    
+    .tech-description {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin: 24px 0;
+    }
+    
+    .tech-features {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    .tech-feature {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    
+    .tech-icon {
+      font-size: 24px;
+      width: 48px;
+      height: 48px;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .blockchain-animation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      perspective: 1000px;
+    }
+    
+    .block {
+      width: 80px;
+      height: 60px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease;
+    }
+    
+    .block::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+      border-radius: 8px;
+    }
+    
+    .block:hover {
+      transform: rotateY(15deg) rotateX(10deg);
+    }
+    
+    .block.active {
+      animation: blockPulse 2s ease-in-out infinite, blockRotate 4s linear infinite;
+    }
+    
+    @keyframes blockPulse {
+      0%, 100% { transform: scale(1) rotateY(0deg); }
+      50% { transform: scale(1.1) rotateY(10deg); }
+    }
+    
+    @keyframes blockRotate {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+    
+    .chain {
+      width: 24px;
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b, #fb923c, #f59e0b);
+      border-radius: 2px;
+      position: relative;
+      animation: chainFlow 2s ease-in-out infinite;
+    }
+    
+    .chain::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      border-radius: 2px;
+      animation: chainGlow 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes chainFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    @keyframes chainGlow {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    .features {
+      padding: 80px 0;
+    }
+    
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+      transition: transform 0.3s ease;
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+    
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    
+    .stats {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--gg-orange), #f59e0b);
+      color: white;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+    
+    .stat {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .stat:hover {
+      transform: scale(1.05);
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(45deg, #ffffff, #f0f9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: numberGlow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes numberGlow {
+      0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+      100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    
+    .cta-section {
+      padding: 80px 0;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+    
+    .cta-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+    
+    .cta-content p {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+    
+    .btn-primary.large,
+    .btn-outline.large {
+      padding: 16px 32px;
+      font-size: 1.1rem;
+    }
+    
+    /* Enhanced Feature Cards */
+    .feature.feature-card {
+      background: white;
+      border: 1px solid #f1f5f9;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feature.feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gg-orange), #fb923c);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .feature.feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .feature.feature-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 60px 0;
+        min-height: 80vh;
+      }
+      
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .startup-stats {
+        justify-content: center;
+        gap: 24px;
+      }
+      
+      .stat-number {
+        font-size: 1.5rem;
+      }
+      
+      .cta-section {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .primary-card {
+        width: 280px;
+        height: 180px;
+      }
+      
+      .floating-features {
+        display: none;
+      }
+      
+      .mission-pillars {
+        grid-template-columns: 1fr;
+      }
+      
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .tech-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+  <link rel="preload" href="./assets/company-logo.png" as="image" />
+  <link rel="preload" href="./assets/logo.svg" as="image" />
+  
+  <!-- Marketing Enhancement Scripts -->
+  <script src="./js/smart-dashboard.js"></script>
+  <script src="./js/emotion-centric-ux.js"></script>
+  <script src="./js/trust-transparency-hub.js"></script>
+  <script src="./js/conversion-funnel.js"></script>
+  <script src="./js/seo-content-ecosystem.js"></script>
+  
+  <!-- Multilingual System Scripts -->
+  <script src="./js/smart-language-selector.js"></script>
+  <script src="./js/cultural-localization.js"></script>
+  <script src="./js/rosie-multilingual-ai.js"></script>
+  <script src="./js/rosie-global-translator.js"></script>
+</head>
+
+<!-- This class hides the body until the auth check is complete -->
+<body class="hidden-until-auth-check">
+
+  <!-- Anti-Flicker & Redirect Script for Public Pages -->
+  <script>
+    (function() {
+      try {
+        const token = localStorage.getItem('gg_token');
+        if (token) {
+          // If the user is logged in, redirect to the dashboard immediately.
+          // This happens before the page is ever made visible.
+          window.location.replace('./dashboard.html');
+        } else {
+          // If not logged in, remove the hiding class to show the page.
+          document.body.classList.remove('hidden-until-auth-check');
+        }
+      } catch (e) {
+        console.error('Auth redirect check failed:', e);
+        document.body.classList.remove('hidden-until-auth-check');
+      }
+    })();
+  </script>
+
+  <!-- This header will be automatically populated by app.js with the correct nav links -->
+  <header class="header"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow reveal">🎆 Revolutionizing Travel Finance</span>
+          <h1 class="reveal text-gradient">Meet <span class="grad-text">GLOBAL GO</span><br>Your Bitcoin-Backed Travel Companion</h1>
+          <p class="reveal hero-description">We're a fintech startup on a mission to eliminate the complexities of international travel payments. Our Bitcoin-backed prepaid card gives you complete financial freedom without traditional banking limitations.</p>
+          
+          <div class="startup-stats reveal" style="animation-delay: 0.3s;">
+            <div class="stat-item">
+              <div class="stat-number">₿2.5M+</div>
+              <div class="stat-label">Bitcoin Secured</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">150+</div>
+              <div class="stat-label">Countries Supported</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">0.25%</div>
+              <div class="stat-label">Lowest Fees</div>
+            </div>
+          </div>
+          
+          <div class="cta-section reveal" style="animation-delay: 0.4s;">
+            <button class="btn-primary large" onclick="window.conversionFunnel.startSignup()">🚀 Get Your Free Card Now</button>
+            <button class="btn-outline large" onclick="window.showTrustHub()">🛡️ See Our Security</button>
+          </div>
+          
+          <!-- Marketing Enhancement Buttons -->
+          <div class="marketing-tools" style="margin-top: 30px; display: flex; gap: 15px; justify-content: center;">
+            <button class="btn-secondary" onclick="window.showContentHub()">📚 Free Tools & Guides</button>
+            <button class="btn-secondary" onclick="window.smartDashboard.showDashboard ? window.smartDashboard.showDashboard() : alert('Dashboard available after signup!')">📊 Smart Dashboard Preview</button>
+          </div>
+        </div>
+        <div class="reveal hero-visual" style="animation-delay: 0.2s;">
+          <div class="card-showcase">
+            <div class="card-mock primary-card">
+              <div class="card-header">
+                <img src="./assets/company-logo.png" alt="GLOBAL GO" class="card-logo" />
+                <div class="bitcoin-badge">₿</div>
+              </div>
+              <div class="card-chip"></div>
+              <div class="card-number">**** **** **** 2024</div>
+              <div class="card-holder">GLOBAL TRAVELER</div>
+              <div class="card-footer">
+                <span>Bitcoin-Backed</span>
+                <span>Blockchain Secured</span>
+              </div>
+            </div>
+            <div class="floating-features">
+              <div class="feature-bubble" style="animation-delay: 0.5s;">
+                <span class="bubble-icon">🔒</span>
+                <span>Military-Grade Security</span>
+              </div>
+              <div class="feature-bubble" style="animation-delay: 0.7s;">
+                <span class="bubble-icon">⚡</span>
+                <span>Instant Transactions</span>
+              </div>
+              <div class="feature-bubble" style="animation-delay: 0.9s;">
+                <span class="bubble-icon">🌍</span>
+                <span>Global Acceptance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+      <div class="container">
+        <div class="mission-content">
+          <h2>Our Mission: Democratizing Global Finance</h2>
+          <p class="mission-description">
+            At GLOBAL GO, we believe financial freedom shouldn't be limited by borders or traditional banking systems. 
+            We're building the future of travel finance through blockchain technology, making international payments 
+            as simple as a local transaction.
+          </p>
+          
+          <div class="mission-pillars">
+            <div class="pillar">
+              <span class="pillar-icon">🌍</span>
+              <h3>Global Accessibility</h3>
+              <p>Breaking down financial barriers across 150+ countries with universal Bitcoin-backed transactions.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-icon">🔒</span>
+              <h3>Uncompromising Security</h3>
+              <p>Military-grade blockchain security ensures your funds are protected by the most robust technology available.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-icon">💰</span>
+              <h3>Transparent Pricing</h3>
+              <p>No hidden fees, no surprises. Choose from our transparent pricing tiers starting at just 0.25%.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Proposition Section -->
+    <section class="value-prop reveal">
+      <div class="container">
+        <h2 class="section-title">Why Choose GLOBAL GO Over Traditional Banks</h2>
+        <div class="comparison-grid">
+          <div class="comparison-card">
+            <div class="card-header">
+              <h3>🚀 GLOBAL GO</h3>
+              <span class="badge">Bitcoin-Powered</span>
+            </div>
+            <ul class="feature-list">
+              <li>✅ Bitcoin blockchain security</li>
+              <li>✅ Zero bank account linking</li>
+              <li>✅ Transparent 0.25%-1.5% markup</li>
+              <li>✅ Real-time transaction tracking</li>
+              <li>✅ AI-powered travel assistant</li>
+              <li>✅ Global acceptance</li>
+              <li>✅ Instant top-ups</li>
+              <li>✅ Military-grade encryption</li>
+            </ul>
+          </div>
+          <div class="comparison-card competitor">
+            <div class="card-header">
+              <h3>🏦 Traditional Banks</h3>
+              <span class="badge traditional">Legacy System</span>
+            </div>
+            <ul class="feature-list">
+              <li>❌ Linked to bank accounts</li>
+              <li>❌ Hidden fees & charges</li>
+              <li>❌ 3-5% foreign exchange markup</li>
+              <li>❌ Limited fraud protection</li>
+              <li>❌ No AI assistance</li>
+              <li>❌ Geographic restrictions</li>
+              <li>❌ Slow processing times</li>
+              <li>❌ Vulnerable to breaches</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bitcoin Technology Section -->
+    <section class="bitcoin-tech reveal">
+      <div class="container">
+        <div class="tech-content">
+          <div class="tech-text">
+            <h2>🔗 Powered by Bitcoin Blockchain</h2>
+            <p class="tech-description">Every transaction is secured by the world's most trusted blockchain network. Your funds are protected by the same technology that secures billions in Bitcoin.</p>
+            <div class="tech-features">
+              <div class="tech-feature">
+                <div class="tech-icon">🔒</div>
+                <div>
+                  <h4>Immutable Security</h4>
+                  <p>Every transaction is cryptographically secured and recorded on the Bitcoin blockchain</p>
+                </div>
+              </div>
+              <div class="tech-feature">
+                <div class="tech-icon">⚡</div>
+                <div>
+                  <h4>Lightning Fast</h4>
+                  <p>Instant settlements using Bitcoin Lightning Network technology</p>
+                </div>
+              </div>
+              <div class="tech-feature">
+                <div class="tech-icon">🌐</div>
+                <div>
+                  <h4>Global Network</h4>
+                  <p>Access your funds anywhere in the world with Bitcoin's global infrastructure</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tech-visual">
+            <div class="blockchain-animation">
+              <div class="block">Block 1</div>
+              <div class="chain"></div>
+              <div class="block">Block 2</div>
+              <div class="chain"></div>
+              <div class="block active">Your TX</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features reveal">
+      <div class="container">
+        <h2 class="section-title">Revolutionary Features</h2>
+        <div class="grid-3 stagger-children">
+          <div class="feature feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Bank-Agnostic Safety</h3>
+            <p>Your card isn't tied to your bank account. Bitcoin-backed security means your exposure is limited to loaded amounts only.</p>
+          </div>
+          <div class="feature feature-card">
+            <div class="feature-icon">✈️</div>
+            <h3>Global Travel Ready</h3>
+            <p>Use worldwide for flights, hotels, and shopping with Bitcoin's global network—no geographic restrictions.</p>
+          </div>
+          <div class="feature feature-card">
+            <div class="feature-icon">💎</div>
+            <h3>Transparent Pricing</h3>
+            <p>Choose Free (1.5%), Premium (0.5%), or Elite (0.25%). No hidden fees, just honest Bitcoin-backed transactions.</p>
+          </div>
+          <div class="feature feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Travel Assistant</h3>
+            <p>Rosie provides real-time travel intelligence, weather updates, and financial advice powered by advanced AI.</p>
+          </div>
+          <div class="feature feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Lightning Network</h3>
+            <p>Instant transactions using Bitcoin Lightning Network for near-zero fees and immediate settlements.</p>
+          </div>
+          <div class="feature feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Military-Grade Security</h3>
+            <p>256-bit encryption, multi-signature wallets, and blockchain immutability protect every transaction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats reveal">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-number">₿21M</div>
+            <div class="stat-label">Bitcoin Network Security</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">0.25%</div>
+            <div class="stat-label">Lowest Markup Rate</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">195+</div>
+            <div class="stat-label">Countries Supported</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">AI Assistant Support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section reveal">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Ready to Experience the Future?</h2>
+          <p>Join thousands of travelers who've already made the switch to Bitcoin-backed financial freedom.</p>
+          <div class="cta-buttons">
+            <a href="./signup.html" class="btn-primary large">🚀 Start Your Journey</a>
+            <a href="./pricing.html" class="btn-outline large">💎 View Pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container row">
+      <div class="brand">
+        <picture>
+          <source srcset="./assets/company-logo.png" type="image/png" />
+          <source srcset="./assets/company-logo.jpg" type="image/jpeg" />
+          <img src="./assets/company-logo.png" alt="GLOBAL GO" class="brand-logo" height="34" />
+        </picture>
+        <span>GLOBAL GO</span>
+      </div>
+      <div class="address">Kolkata, West Bengal, India</div>
+    </div>
+    <div class="container row" style="margin-top:10px; gap:16px; flex-wrap:wrap;">
+      <div class="muted" style="flex:1 1 200px;"> 2025 GLOBAL GO. All rights reserved.</div>
+      <nav class="links" style="gap:12px;">
+        <li><a href="./dashboard.html">Dashboard</a></li>
+        <li><a href="./regulatory-intelligence.html">Regulatory Intelligence</a></li>
+        <li><a href="./travel-score.html">Travel Score</a></li>
+        <li><a href="./crypto-vault.html">Crypto Vault</a></li>
+        <li><a href="./rewards.html">BitRewards</a></li>
+        <li><a href="global-citizen.html"><i class="fas fa-university"></i> Global Citizen</a></li>
+        <li><a href="payment-bridge.html"><i class="fas fa-bridge"></i> Payment Bridge</a></li>
+        <li><a href="advanced-transactions.html"><i class="fas fa-bolt"></i> Advanced Transactions</a></li>
+        <li><a href="travel-community.html"><i class="fas fa-users"></i> Travel Community</a></li>
+        <li><a href="compliance-automation.html"><i class="fas fa-shield-alt"></i> Compliance</a></li>
+        <li><a href="bitcoin-travel-insurance.html" class="footer-link">Bitcoin Travel Insurance</a></li>
+        <li><a href="business-analytics.html" class="footer-link">Business Analytics</a></li>
+        <li><a href="./pricing.html">Pricing</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <a href="./ai-assistant.html">AI Assistant</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/page-transitions.js"></script>
+  <script src="./js/performance.js"></script>
+  <script src="./js/enhanced-home-animations.js"></script>
+  <script src="./js/rosie-advanced-ai.js"></script>
+  <script src="./js/rosie-enhanced-ui.js"></script>
+  <script src="./js/rosie-ai-settings.js"></script>
+  <script src="./js/rosie-enhanced-widget.js"></script>
+  <script src="./js/trust-tech-animations.js"></script>
+  
+  <!-- Next-Generation Features -->
+  <script src="./js/ai-personalization-engine.js"></script>
+  <script src="./js/voice-navigation-system.js"></script>
+  <script src="./js/biometric-auth.js"></script>
+  <script src="./js/realtime-websocket.js"></script>
+  <script src="./js/ar-card-visualization.js"></script>
+  
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(registration => {
+            console.log('✅ SW registered: ', registration);
+          })
+          .catch(registrationError => {
+            console.log('❌ SW registration failed: ', registrationError);
+          });
+      });
+    }
+  </script>
+  
+</body>
+</html>

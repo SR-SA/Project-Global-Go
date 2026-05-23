@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Travel Vault - GLOBAL GO</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .crypto-vault {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .vault-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .vault-header h1 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .portfolio-overview {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-overview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        .portfolio-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .vault-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+        
+        .feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: #ff6b35;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .crypto-list {
+            max-height: 500px;
+            overflow-y: auto;
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 1rem;
+        }
+        
+        .crypto-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .crypto-item:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .crypto-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .crypto-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .crypto-details h4 {
+            margin: 0;
+            color: #fff;
+        }
+        
+        .crypto-details p {
+            margin: 0.2rem 0 0 0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .crypto-balance {
+            text-align: right;
+        }
+        
+        .balance-amount {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .balance-usd {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .price-change {
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+        }
+        
+        .price-up {
+            color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+        
+        .price-down {
+            color: #F44336;
+            background: rgba(244, 67, 54, 0.1);
+        }
+        
+        .allocation-section {
+            background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .allocation-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .control-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .control-group input, .control-group select {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .control-group input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .allocation-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .allocation-btn:hover {
+            background: white;
+            color: #2196F3;
+        }
+        
+        .yield-section {
+            background: linear-gradient(135deg, #9C27B0 0%, #E91E63 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .yield-opportunities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .yield-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .yield-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+        
+        .yield-apy {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .yield-protocol {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .yield-risk {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .bridge-section {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .bridge-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .bridge-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .transaction-history {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+        }
+        
+        .transaction-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .transaction-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: white;
+        }
+        
+        .transaction-details h4 {
+            margin: 0;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        
+        .transaction-details p {
+            margin: 0.2rem 0 0 0;
+            color: #999;
+            font-size: 0.8rem;
+        }
+        
+        .transaction-amount {
+            text-align: right;
+            color: #fff;
+        }
+        
+        .search-crypto {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #333;
+            border-radius: 10px;
+            background: #2d2d2d;
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .search-crypto::placeholder {
+            color: #999;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #ff6b35;
+            border-radius: 50%;
+            animation: rotate 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="GLOBAL GO" class="logo">
+                <span class="logo-text">GLOBAL GO</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="regulatory-intelligence.html">Regulatory Intelligence</a></li>
+                <li><a href="travel-score.html">Travel Score</a></li>
+                <li><a href="crypto-vault.html" class="active">Crypto Vault</a></li>
+                <li><a href="rewards.html">BitRewards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="crypto-vault">
+        <div class="vault-header">
+            <h1>💎 Crypto Travel Vault</h1>
+            <p>Multi-asset management supporting 2500+ cryptocurrencies with AI-powered portfolio optimization</p>
+        </div>
+
+        <div class="portfolio-overview">
+            <h2>Portfolio Overview</h2>
+            <div class="portfolio-stats">
+                <div class="stat-card">
+                    <div class="stat-value">$47,892</div>
+                    <div class="stat-label">Total Portfolio Value</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">+12.4%</div>
+                    <div class="stat-label">24h Change</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">23</div>
+                    <div class="stat-label">Assets Held</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">₿1.247</div>
+                    <div class="stat-label">BTC Equivalent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$2,847</div>
+                    <div class="stat-label">Travel Budget</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">8.7%</div>
+                    <div class="stat-label">Yield Earning</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vault-features">
+            <div class="feature-card">
+                <div class="feature-header">
+                    <i class="fas fa-coins feature-icon"></i>
+                    <div class="feature-title">2500+ Cryptocurrencies</div>
+                </div>
+                <p>Support for all major cryptocurrencies and thousands of altcoins with real-time pricing and portfolio tracking.</p>
+                <input type="text" class="search-crypto" placeholder="Search cryptocurrencies..." id="crypto-search">
+                <div class="crypto-list" id="crypto-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <i class="fas fa-chart-pie feature-icon"></i>
+                    <div class="feature-title">Portfolio Allocation</div>
+                </div>
+                <p>Visualize your crypto portfolio distribution and rebalance for optimal travel budgeting.</p>
+                <canvas id="portfolioChart" width="300" height="200"></canvas>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <i class="fas fa-history feature-icon"></i>
+                    <div class="feature-title">Transaction History</div>
+                </div>
+                <p>Complete transaction history with blockchain verification and travel expense categorization.</p>
+                <div class="transaction-history">
+                    <div id="transaction-list">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="allocation-section">
+            <h2><i class="fas fa-brain"></i> AI-Powered Portfolio Allocation</h2>
+            <p>Smart suggestions for travel budgeting across multiple cryptocurrencies based on destination and duration</p>
+            
+            <div class="allocation-controls">
+                <div class="control-group">
+                    <label>Travel Destination</label>
+                    <select id="destination-select">
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia</option>
+                        <option value="americas">Americas</option>
+                        <option value="africa">Africa</option>
+                        <option value="oceania">Oceania</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Trip Duration (days)</label>
+                    <input type="number" id="trip-duration" placeholder="14" min="1">
+                </div>
+                <div class="control-group">
+                    <label>Travel Style</label>
+                    <select id="travel-style-select">
+                        <option value="budget">Budget</option>
+                        <option value="mid-range">Mid-range</option>
+                        <option value="luxury">Luxury</option>
+                        <option value="backpacker">Backpacker</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Risk Tolerance</label>
+                    <select id="risk-tolerance">
+                        <option value="conservative">Conservative</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="aggressive">Aggressive</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button class="allocation-btn" onclick="generateAllocation()">Generate AI Allocation</button>
+                </div>
+            </div>
+            
+            <div id="allocation-results" style="margin-top: 2rem; display: none;">
+                <!-- AI allocation results will appear here -->
+            </div>
+        </div>
+
+        <div class="yield-section">
+            <h2><i class="fas fa-seedling"></i> Yield-Earning Travel Funds</h2>
+            <p>Stake your travel funds to earn yield while planning your trips</p>
+            
+            <div class="yield-opportunities">
+                <div class="yield-card">
+                    <div class="yield-apy">12.5%</div>
+                    <div class="yield-protocol">Bitcoin Staking</div>
+                    <div class="yield-risk">Low Risk • Liquid</div>
+                    <button onclick="stakeAsset('BTC')" style="margin-top: 1rem; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Stake BTC</button>
+                </div>
+                <div class="yield-card">
+                    <div class="yield-apy">18.7%</div>
+                    <div class="yield-protocol">Ethereum 2.0</div>
+                    <div class="yield-risk">Medium Risk • Locked</div>
+                    <button onclick="stakeAsset('ETH')" style="margin-top: 1rem; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Stake ETH</button>
+                </div>
+                <div class="yield-card">
+                    <div class="yield-apy">24.3%</div>
+                    <div class="yield-protocol">DeFi Liquidity</div>
+                    <div class="yield-risk">High Risk • Flexible</div>
+                    <button onclick="stakeAsset('DEFI')" style="margin-top: 1rem; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Provide Liquidity</button>
+                </div>
+                <div class="yield-card">
+                    <div class="yield-apy">8.9%</div>
+                    <div class="yield-protocol">Stablecoin Yield</div>
+                    <div class="yield-risk">Very Low Risk • Daily</div>
+                    <button onclick="stakeAsset('USDC')" style="margin-top: 1rem; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Stake USDC</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bridge-section">
+            <h2><i class="fas fa-exchange-alt"></i> Cross-Chain Bridge</h2>
+            <p>Seamlessly convert between different cryptocurrencies for optimal exchange rates</p>
+            
+            <div class="bridge-form">
+                <div class="control-group">
+                    <label>From</label>
+                    <select id="from-crypto">
+                        <option value="BTC">Bitcoin (BTC)</option>
+                        <option value="ETH">Ethereum (ETH)</option>
+                        <option value="ADA">Cardano (ADA)</option>
+                        <option value="SOL">Solana (SOL)</option>
+                    </select>
+                    <input type="number" id="from-amount" placeholder="Amount" step="0.001">
+                </div>
+                
+                <div class="bridge-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="control-group">
+                    <label>To</label>
+                    <select id="to-crypto">
+                        <option value="ETH">Ethereum (ETH)</option>
+                        <option value="BTC">Bitcoin (BTC)</option>
+                        <option value="USDC">USD Coin (USDC)</option>
+                        <option value="BNB">Binance Coin (BNB)</option>
+                    </select>
+                    <input type="text" id="to-amount" placeholder="Estimated amount" readonly>
+                </div>
+                
+                <div class="control-group">
+                    <button class="allocation-btn" onclick="executeBridge()">Execute Bridge</button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Exchange Rate:</span>
+                    <span id="exchange-rate">1 BTC = 15.7 ETH</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Network Fee:</span>
+                    <span id="network-fee">~$12.50</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                    <span>Estimated Time:</span>
+                    <span id="estimated-time">2-5 minutes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth-guard.js"></script>
+    <script src="js/rosie-widget.js"></script>
+    <script src="js/crypto-vault.js"></script>
+  <script src="./js/rosie-advanced-ai.js"></script>
+  <script src="./js/rosie-enhanced-widget.js"></script>
+</body>
+</html>
